@@ -1,0 +1,702 @@
+[
+  {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "warmups": 2,
+    "trials": 8,
+    "requests": 96,
+    "length": 128,
+    "entries": 8,
+    "stem": 112,
+    "block": 16,
+    "cases": [
+      {
+        "groups": 8,
+        "shared": 112,
+        "inputSha256": "d19e9a797e71a28259f330351c14f21e10a9bee3c295889a935a29085bcd675c",
+        "outputSha256": "f280193dc659ef6f84dc93aac2e77100dc3e879cff44d9e4090c13ab340d6b76",
+        "results": {
+          "none": {
+            "ms": [
+              34.0397,
+              59.1695,
+              25.4777,
+              33.9549,
+              22.8836,
+              33.4699,
+              24.4575,
+              24.6871
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 29.474
+          },
+          "previous": {
+            "ms": [
+              23.9681,
+              30.6432,
+              29.1475,
+              23.861,
+              21.9358,
+              21.1252,
+              22.3252,
+              21.94
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 23.093
+          },
+          "lru": {
+            "ms": [
+              7.4847,
+              8.5816,
+              10.2119,
+              6.8226,
+              7.2082,
+              6.5731,
+              18.6736,
+              6.7806
+            ],
+            "counts": {
+              "pairs": 235712,
+              "prefill": 2432,
+              "evictions": 0,
+              "cacheBytes": 46592
+            },
+            "medianMs": 7.346
+          },
+          "grouped": {
+            "ms": [
+              7.895,
+              7.9486,
+              16.3127,
+              7.3922,
+              6.5837,
+              6.6782,
+              6.8228,
+              7.1097
+            ],
+            "counts": {
+              "pairs": 235712,
+              "prefill": 2432,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 7.251
+          }
+        }
+      },
+      {
+        "groups": 9,
+        "shared": 112,
+        "inputSha256": "f9482d47ff1eac0d89d03467b72d3e303a0c6ac8ed3e31daa3d07e0936de09e9",
+        "outputSha256": "0ec98fda4e6df8051149225c80df9e5e4bfb5bb8a0f83b734d546eec39626bf3",
+        "results": {
+          "none": {
+            "ms": [
+              124.6305,
+              26.4219,
+              22.052,
+              35.9582,
+              23.5126,
+              32.8903,
+              22.86,
+              25.6391
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 26.03
+          },
+          "previous": {
+            "ms": [
+              70.2169,
+              23.3525,
+              23.4257,
+              22.5662,
+              21.4326,
+              38.4456,
+              23.3853,
+              30.8931
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 23.405
+          },
+          "lru": {
+            "ms": [
+              37.5156,
+              28.4961,
+              40.4657,
+              29.408,
+              22.2147,
+              32.0449,
+              22.5533,
+              22.2454
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 88,
+              "cacheBytes": 46592
+            },
+            "medianMs": 28.952
+          },
+          "grouped": {
+            "ms": [
+              7.7832,
+              15.5899,
+              12.1455,
+              8.0893,
+              6.7072,
+              18.3241,
+              6.5034,
+              12.0032
+            ],
+            "counts": {
+              "pairs": 242040,
+              "prefill": 2544,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 10.046
+          }
+        }
+      },
+      {
+        "groups": 8,
+        "shared": 96,
+        "inputSha256": "04d9bae2e5e6563c13541108c60dea4f3a559312e192eb5e6ce13c2968efaa9c",
+        "outputSha256": "7265fc4617a395894547dd91fb025d42a3b30f7e0976580df731911e2ea90de6",
+        "results": {
+          "none": {
+            "ms": [
+              55.0191,
+              24.5858,
+              23.8864,
+              21.9032,
+              39.5872,
+              29.5368,
+              24.0124,
+              22.6753
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 24.299
+          },
+          "previous": {
+            "ms": [
+              24.3229,
+              35.5501,
+              22.3208,
+              24.2442,
+              50.1713,
+              22.7917,
+              34.7027,
+              25.0386
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 24.681
+          },
+          "lru": {
+            "ms": [
+              21.9598,
+              23.2722,
+              47.0096,
+              32.9971,
+              22.224,
+              22.0709,
+              21.4591,
+              34.5456
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 88,
+              "cacheBytes": 46592
+            },
+            "medianMs": 22.748
+          },
+          "grouped": {
+            "ms": [
+              23.6296,
+              11.1631,
+              13.6365,
+              10.8971,
+              11.3413,
+              12.4633,
+              10.54,
+              10.9749
+            ],
+            "counts": {
+              "pairs": 382848,
+              "prefill": 3840,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 11.252
+          }
+        }
+      },
+      {
+        "groups": 96,
+        "shared": 112,
+        "inputSha256": "ca6f79ad15016fdb1d6766b68931a30fae691637310b608dcb475a7b213d213d",
+        "outputSha256": "f81bff098e972d36087fd8e6143cd4b0107bc0f1582c81fcecfcd164b2e34a18",
+        "results": {
+          "none": {
+            "ms": [
+              23.2202,
+              21.2435,
+              23.496,
+              33.5926,
+              26.1782,
+              33.3847,
+              33.879,
+              23.3494
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 24.837
+          },
+          "previous": {
+            "ms": [
+              30.7192,
+              23.3651,
+              21.4023,
+              23.119,
+              53.7224,
+              22.157,
+              24.1479,
+              31.1374
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 23.757
+          },
+          "lru": {
+            "ms": [
+              34.8053,
+              33.1169,
+              24.0123,
+              21.7472,
+              22.4914,
+              27.7617,
+              21.6599,
+              23.4762
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 88,
+              "cacheBytes": 46592
+            },
+            "medianMs": 23.744
+          },
+          "grouped": {
+            "ms": [
+              21.2892,
+              21.6562,
+              32.2377,
+              22.4679,
+              21.2177,
+              42.8023,
+              26.1981,
+              23.0738
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 22.771
+          }
+        }
+      }
+    ]
+  },
+  {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "warmups": 2,
+    "trials": 8,
+    "requests": 96,
+    "length": 128,
+    "entries": 8,
+    "stem": 112,
+    "block": 16,
+    "cases": [
+      {
+        "groups": 8,
+        "shared": 112,
+        "inputSha256": "d19e9a797e71a28259f330351c14f21e10a9bee3c295889a935a29085bcd675c",
+        "outputSha256": "f280193dc659ef6f84dc93aac2e77100dc3e879cff44d9e4090c13ab340d6b76",
+        "results": {
+          "none": {
+            "ms": [
+              56.5707,
+              22.6489,
+              23.0693,
+              22.8094,
+              23.4186,
+              21.3692,
+              34.6501,
+              34.5631
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 23.244
+          },
+          "previous": {
+            "ms": [
+              23.8204,
+              21.0947,
+              24.5147,
+              22.8691,
+              35.0831,
+              22.1024,
+              26.6631,
+              22.5436
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 23.345
+          },
+          "lru": {
+            "ms": [
+              10.0011,
+              13.8756,
+              6.5243,
+              14.0978,
+              6.5249,
+              6.3287,
+              6.4491,
+              6.6807
+            ],
+            "counts": {
+              "pairs": 235712,
+              "prefill": 2432,
+              "evictions": 0,
+              "cacheBytes": 46592
+            },
+            "medianMs": 6.603
+          },
+          "grouped": {
+            "ms": [
+              17.4299,
+              6.9347,
+              7.0092,
+              7.2989,
+              7.6337,
+              7.3845,
+              6.4053,
+              7.478
+            ],
+            "counts": {
+              "pairs": 235712,
+              "prefill": 2432,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 7.342
+          }
+        }
+      },
+      {
+        "groups": 9,
+        "shared": 112,
+        "inputSha256": "f9482d47ff1eac0d89d03467b72d3e303a0c6ac8ed3e31daa3d07e0936de09e9",
+        "outputSha256": "0ec98fda4e6df8051149225c80df9e5e4bfb5bb8a0f83b734d546eec39626bf3",
+        "results": {
+          "none": {
+            "ms": [
+              25.7702,
+              33.2508,
+              22.6978,
+              23.003,
+              26.1972,
+              24.4879,
+              26.0327,
+              29.1926
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 25.901
+          },
+          "previous": {
+            "ms": [
+              41.3694,
+              65.3606,
+              30.2982,
+              24.1069,
+              43.4173,
+              42.5368,
+              39.3219,
+              26.0805
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 40.346
+          },
+          "lru": {
+            "ms": [
+              72.0957,
+              32.7615,
+              27.1345,
+              24.7137,
+              24.4787,
+              26.5539,
+              25.2862,
+              39.9914
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 88,
+              "cacheBytes": 46592
+            },
+            "medianMs": 26.844
+          },
+          "grouped": {
+            "ms": [
+              16.9736,
+              8.792,
+              6.8313,
+              18.5497,
+              7.32,
+              7.8615,
+              8.674,
+              7.3314
+            ],
+            "counts": {
+              "pairs": 242040,
+              "prefill": 2544,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 8.268
+          }
+        }
+      },
+      {
+        "groups": 8,
+        "shared": 96,
+        "inputSha256": "04d9bae2e5e6563c13541108c60dea4f3a559312e192eb5e6ce13c2968efaa9c",
+        "outputSha256": "7265fc4617a395894547dd91fb025d42a3b30f7e0976580df731911e2ea90de6",
+        "results": {
+          "none": {
+            "ms": [
+              25.6648,
+              26.4624,
+              41.9465,
+              28.3087,
+              36.4157,
+              49.4922,
+              36.0071,
+              26.1413
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 32.158
+          },
+          "previous": {
+            "ms": [
+              25.4893,
+              23.311,
+              30.9479,
+              30.8389,
+              26.6239,
+              26.1008,
+              26.0524,
+              37.3631
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 26.362
+          },
+          "lru": {
+            "ms": [
+              36.4036,
+              27.7364,
+              45.4077,
+              64.5147,
+              23.8904,
+              24.8053,
+              25.6996,
+              32.9724
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 88,
+              "cacheBytes": 46592
+            },
+            "medianMs": 30.354
+          },
+          "grouped": {
+            "ms": [
+              12.9307,
+              22.4548,
+              10.5201,
+              12.5541,
+              12.2682,
+              20.4635,
+              11.2549,
+              62.4787
+            ],
+            "counts": {
+              "pairs": 382848,
+              "prefill": 3840,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 12.742
+          }
+        }
+      },
+      {
+        "groups": 96,
+        "shared": 112,
+        "inputSha256": "ca6f79ad15016fdb1d6766b68931a30fae691637310b608dcb475a7b213d213d",
+        "outputSha256": "f81bff098e972d36087fd8e6143cd4b0107bc0f1582c81fcecfcd164b2e34a18",
+        "results": {
+          "none": {
+            "ms": [
+              63.0232,
+              22.0822,
+              23.0569,
+              23.2653,
+              28.9793,
+              25.8159,
+              35.8423,
+              35.151
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 27.398
+          },
+          "previous": {
+            "ms": [
+              33.3596,
+              24.2115,
+              34.1805,
+              25.6101,
+              25.9053,
+              27.1565,
+              27.3674,
+              24.7085
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 26.531
+          },
+          "lru": {
+            "ms": [
+              23.1247,
+              34.9325,
+              44.0152,
+              31.4009,
+              21.7339,
+              28.3963,
+              22.899,
+              25.7479
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 88,
+              "cacheBytes": 46592
+            },
+            "medianMs": 27.072
+          },
+          "grouped": {
+            "ms": [
+              64.2346,
+              23.3833,
+              31.2768,
+              24.2012,
+              35.9996,
+              38.7621,
+              31.5158,
+              23.7355
+            ],
+            "counts": {
+              "pairs": 792576,
+              "prefill": 12288,
+              "evictions": 0,
+              "cacheBytes": 0
+            },
+            "medianMs": 31.396
+          }
+        }
+      }
+    ]
+  }
+]
