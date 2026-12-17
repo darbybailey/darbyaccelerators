@@ -110,3 +110,57 @@ runs. Sharing just 96 tokens also missed the fixed 112-token key. Grouping
 still reused six blocks. Distinct prompts saved no work under any policy.
 Timing changes without reuse illustrate the noise of a shared CPU. These
 single-head measurements do not predict production model latency or cost.
+
+## Packed attention on a local CPU
+
+**For these fixtures, try sorting by length first.** The optional [NumPy adapter](packed_attention.py)
+accepts projected query, key and value arrays in verified layout order and returns outputs in original
+row order. It compares two safe ways to process a packed batch. Masked computes a dense square
+for each occupied window and blocks attention across segments before softmax. Segments regroups
+equal lengths across windows for batched matrix multiplication. Both methods still compute the
+upper triangle. Only the latter avoids computing scores between different examples.
+
+The two baselines run the same two-head, eight-channel-per-head, float64 attention on one row at
+a time or in descending length batches of 16 with right padding. All four use synthetic position-dependent
+projections. Each cell reports two runs of median **elapsed milliseconds** on a shared CPU.
+
+| Rows and lengths at capacity 128 | Isolated | Sorted 16 | Masked | Segments | Within segments, layout and transfer |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 192 cycling through 8, 16, 24, 32 | 30.733 / 29.653 | 13.507 / 16.886 | 37.429 / 41.694 | 16.213 / 20.961 | 3.050 / 4.306 |
+| 128 varying from 1 to 127 | 41.935 / 48.518 | 41.750 / 48.712 | 62.650 / 72.472 | 47.479 / 65.227 | 5.123 / 8.098 |
+| 48 full rows of 128 | 50.795 / 40.276 | 50.441 / 35.840 | 64.405 / 47.186 | 77.895 / 48.192 | 6.899 / 4.988 |
+
+- Short rows used 30 packed windows. Segments computed 184,320 score cells versus 983,040
+  for masked, an 81.25% reduction. Sorted batches also computed 184,320 and finished faster.
+- On varied lengths, segments computed 1,381,762 cells versus 1,634,560 for sorted batches
+  but took longer. With full rows all four computed 1,572,864. Packing added overhead.
+- Every output matched isolated execution within 3.34e-16 absolute error. A separate per-query
+  oracle checks 21 additional batches. Changing the final value of one example affected its
+  neighbor under a deliberately incorrect window-only mask, even with positions reset.
+  Both safe paths left earlier positions and all neighbors unchanged.
+
+[Raw samples and hashes](packed-runs.json) include two warm-ups followed by eight measured trials
+per method in rotating order. Timing includes projections, attention and output restoration.
+Sorted timing includes sorting and padding. Both packed timings include a fresh plan, layout,
+verification and local JSON pipe round trip to a warm Node process. The final column is already
+included in the segments totals. Process startup, input generation and output comparisons are
+outside the timer. The cell counts describe matrix shapes, not hardware instructions. These
+CPU measurements do not predict trained model, GPU, energy or billing results.
+
+### Repeat locally
+
+Use Python 3.10+ with NumPy and Node 22+. The [pipe](attention-layout.mjs) uses the same
+packer and verifier as the JavaScript library. No server, account or model download is needed.
+
+```sh
+node --test layout.test.mjs pack.test.mjs
+python -m unittest -v packed_attention_test
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python measure_packed.py
+```
+
+For your own synthetic checks, call `build(rows, capacity)` inside `with planner() as build:`
+as in [the benchmark](measure_packed.py). Use 1–512 nonempty lists of uint32 IDs, at most
+16,384 total tokens and capacity 1–256. Supply finite float64 arrays shaped
+`(totalTokens, heads, channels)` with at most eight heads and 64 channels. Use the returned
+position IDs in projections. Keep the verified layout and projection order intact. Never mix
+trust domains. The adapter checks structure and dimensions but cannot verify projection identity.
