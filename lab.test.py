@@ -9,7 +9,8 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parent
 TYPES = {'/': 'text/html', '/lab.css': 'text/css', '/lab.mjs': 'text/javascript',
-         '/prompt.mjs': 'text/javascript', '/pack.mjs': 'text/javascript'}
+         '/prompt.mjs': 'text/javascript', '/pack.mjs': 'text/javascript',
+         '/lanes.mjs': 'text/javascript', '/packing-proof.mjs': 'text/javascript', '/packing-sample.mjs': 'text/javascript'}
 
 
 class Static(BaseHTTPRequestHandler):
@@ -77,6 +78,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Static) as server, sync_playwright() 
     assert plan['fewerPrefillTokens'] == 16
     assert plan['planned']['prefillTokens'] == 18
     assert p.locator('#bars li').first.inner_text().startswith('P6')
+    p.select_option('#workers', '2')
+    assert p.is_visible('#parallel')
+    parallel = export('prefix')['pool']
+    assert len(parallel['lanes']) == 2 and parallel['peak']['prefillTokens'] < 18
+    assert 'Busiest worker' in p.inner_text('#worker-detail')
+    layout('parallel')
+    p.click('#reset')
+    assert p.is_hidden('#parallel') and p.input_value('#workers') == '1'
     p.click('#baseline')
     assert p.locator('#bars li').first.inner_text().startswith('P1')
     p.click('#less')
@@ -101,12 +110,40 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Static) as server, sync_playwright() 
     p.press('#prefix', 'ArrowRight')
     expect(p.locator('#pack')).to_be_focused()
     layout('pack')
+    p.click('#sample')
+    layout('certificate')
+    result = export('pack')
+    assert result['bounds']['optimal'] and result['bounds']['lowerBound'] == 2046
+    assert result['bounds']['weight']['total'] == 53174
+    assert result['nextFit'] == {'binCount':2735, 'paddingTokens':1425199}
+    assert p.inner_text('#headline') == '689'
+    assert 'Minimum proven at 2,046 windows' in p.inner_text('#note')
+    p.click('#more')
+    rejected()
+    assert p.get_attribute('#proof', 'aria-invalid') == 'true'
+    p.click('#less')
+    p.click('#clear')
+    result = export('pack')
+    assert not result['bounds']['optimal'] and result['bounds']['lowerBound'] == 2042
+    assert 'Optimality remains open' in p.inner_text('#note')
+    p.fill('#proof', '{"capacity":2048,"steps":[[0,0],[1,26]]}')
+    rejected()
+    p.fill('#proof', 'bad')
+    rejected()
+    p.click('#reset')
+    assert p.input_value('#proof') == ''
     p.fill('#rows', '[6,4,5,5]')
     p.fill('#limit', '10')
     result = export('pack')
     assert result['bins'] == [[0,1],[2,3]] and result['paddingTokens'] == 0
+    p.locator('#weights summary').click()
+    p.fill('#proof', '{"capacity":10,"steps":[[0,0],[6,1]],"extra":"private phrase"}')
+    assert export('pack')['bounds']['optimal'] and 'private phrase' not in p.text_content('#json')
+    p.click('#clear')
     p.click('#baseline')
-    assert p.locator('#bars li').count() == 4
+    assert p.locator('#bars li').count() == 2
+    p.fill('#rows', '6 5 4 5')
+    assert p.locator('#bars li').count() == 3
     p.click('#planned')
     assert p.locator('#bars li').count() == 2
     p.fill('#rows', '11,1')

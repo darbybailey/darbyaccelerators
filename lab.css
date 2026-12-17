@@ -46,6 +46,11 @@ textarea {width:100%;resize:vertical;min-height:8rem;display:block}
 input {padding:8px 2px;width:6rem;text-align:center;border-width:0 1px;border-radius:0;appearance:textfield}
 input::-webkit-inner-spin-button {appearance:none}
 .amount {margin:20px 0 8px;flex-wrap:wrap}
+#workers {font:inherit;color:var(--paper);font-variant-numeric:tabular-nums;padding:8px 14px;min-width:7rem;background:#0c1125;border:1px solid var(--border);border-radius:10px}
+#sample,#clear {color:var(--gold);font-size:.9rem;text-align:left;text-decoration:underline;text-underline-offset:4px}
+#sample:hover,#clear:hover {color:white}
+#weights {margin-top:4px}
+#proof {min-height:5rem;margin-top:8px;font-size:.84rem}
 #error:not(:empty) {padding-top:16px;color:#ffb5c4}
 .kicker {text-transform:uppercase;font-weight:650;color:var(--muted);font-size:.75rem;letter-spacing:.13em}
 .metric {margin:5px 0;gap:14px;align-items:baseline;line-height:1.15;flex-wrap:wrap}
@@ -70,6 +75,8 @@ li > span:last-child {text-align:right;min-width:4rem}
 li > span:last-child.long {min-width:6.1rem}
 .sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #note {margin-top:14px}
+#parallel {margin-top:14px;border-left:2px solid var(--gold);padding-left:12px}
+#worker-detail {margin-top:4px}
 .end {margin-top:26px;align-items:flex-start;gap:24px}
 .end p,details p {margin-top:6px;max-width:76ch}
 #save {background:var(--gold);color:#101322;border-radius:10px;font-weight:700;padding:12px 20px;flex:none}

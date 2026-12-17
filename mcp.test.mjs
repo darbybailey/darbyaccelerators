@@ -189,3 +189,11 @@ test('the local tool dispatcher returns independently checked changes and comput
   assert.ok(envelope.positions.includes(1));
   assert.equal(region.count,2);
 });
+
+test('MCP checks window optimality and accounts for cold workers',()=>{
+  const pack={name:'darby_pack',arguments:{lengths:[6,6,6],capacity:10,certificate:{capacity:10,steps:[[0,0],[6,1]]}}};
+  const prefix={name:'darby_prefix',arguments:{sequences:[[1,2],[1,3],[2,3],[2,4]],pool:{workers:2}}};
+  const [x,y]=exchange(modern(1,'tools/call',pack),modern(2,'tools/call',prefix));
+  assert.equal(x.result.structuredContent.bounds.lowerBound,3);
+  assert.equal(y.result.structuredContent.pool.peak.prefillTokens,3);
+});

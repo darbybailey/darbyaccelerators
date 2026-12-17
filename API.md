@@ -61,6 +61,8 @@ finally:
 - Application errors return a fixed `{"error":"code"}` envelope. Check the HTTP status for missing or invalid credentials (401), disallowed client (403), unknown route or tool (404), size limit (413), media type (415), rejected tool input or execution (422) and busy server (429). Protocol errors and excess connections may close the socket.
 - Successful outputs can include data supplied to a tool. Protect results and logs in your own client. Error envelopes exclude the original inputs, authorization header and exception text.
 
+The [packing proof and worker options](MCP.md#additional-planning-options) are also available in the HTTP request’s `arguments` field.
+
 ## Embedded use and tests
 
 Importing [api.mjs](api.mjs) is inert. Calling `await startApi()` returns `{url, token, close}` without printing the credential. Always `await close()` in a finally block. For repeated queries against one dataset, construct an index once in the calling process to avoid request parsing and repeated construction.

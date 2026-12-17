@@ -166,3 +166,16 @@ test('a redirected CLI refuses to print a session credential or start a listener
   assert.match(result.stderr, /private interactive terminal/);
   assert.ok(!result.stderr.includes('Bearer'));
 });
+
+test('check a weight proof and model cache restarts over loopback',async t=>{
+  const api=await session(t);
+  const data={name:'darby_pack',arguments:{lengths:[6,6,6],capacity:10,certificate:{capacity:10,steps:[[0,0],[6,1]]}}};
+  const reply=await call(api,{data});
+  assert.equal(reply.body.result.bounds.optimal,true);
+  data.arguments.certificate.steps[1][0]=5;
+  assert.equal((await call(api,{data})).status,422);
+  const input={sequences:[[7,8,9],[7,8,10],[7,8,11],[7,8,12]],blockSize:2,pool:{workers:2}};
+  const r=await call(api,{data:{name:'darby_prefix',arguments:input}});
+  assert.equal(r.body.result.pool.extra.prefillTokens,2);
+  assert.equal(r.body.result.pool.peak.prefillTokens,4);
+});

@@ -53,3 +53,7 @@ node --test pack.test.mjs
 ```
 
 The tests compare assignments with an independent scan of all open windows on 5,461 exhaustive short inputs and 1,200 seeded cases. They also check a 24,000-row tie case, malformed inputs, altered plans, JSON round trips and a known suboptimal example.
+
+## Establish a stronger lower bound
+
+[Check the integer proof](PROOF.md) to find out when an assignment is optimal. The built-in size bounds work without extra dependencies. The optional weight search runs separately from the browser, API and MCP server.

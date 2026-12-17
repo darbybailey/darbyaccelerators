@@ -1,0 +1,472 @@
+[
+  {
+    "runtime": "v24.24.0",
+    "arch": "x64",
+    "workers": 4,
+    "blockSize": 16,
+    "metric": "attentionPairs",
+    "method": "Single process planner timing only. Work counts replayed after planning. Three warmups, nine trials in rotating order.",
+    "workloads": [
+      {
+        "name": "uneven",
+        "inputSha256": "4aaf6846991ca01514de616c3e441c95c1a052378c445c9b449cd8881c46b60d",
+        "requests": 256,
+        "groupedSerialPairs": 12483230,
+        "equalRows": {
+          "loads": [
+            10040862,
+            799594,
+            953294,
+            689480
+          ],
+          "peak": 10040862,
+          "total": 12483230,
+          "assignment": "a64fd9ab60801f54be4e30963275c7d5352bec1da6d62dc7a0ea8dc2b7f3fe54",
+          "plannerMedianMs": 3.668,
+          "plannerRunsMs": [
+            3.8142,
+            13.3783,
+            3.668,
+            5.2942,
+            2.9975,
+            2.3847,
+            6.1007,
+            1.0187,
+            1.1677
+          ]
+        },
+        "weighted": {
+          "loads": [
+            3139846,
+            3152342,
+            3023829,
+            3186197
+          ],
+          "peak": 3186197,
+          "total": 12502214,
+          "assignment": "54306a7daccc2c3fcad8c814488289ddb3f8f830881e924b705895a60eb4990a",
+          "plannerMedianMs": 3.5505,
+          "plannerRunsMs": [
+            3.5505,
+            3.0897,
+            6.8804,
+            2.797,
+            3.1852,
+            2.7152,
+            14.1696,
+            5.6048,
+            8.8699
+          ]
+        },
+        "minimax": {
+          "loads": [
+            3139846,
+            3152342,
+            3151922,
+            3058104
+          ],
+          "peak": 3152342,
+          "total": 12502214,
+          "assignment": "bb6587bdfe8cd6c311865ac34eae46b4e4fce1f4df24ad841302e948b7d65b3e",
+          "plannerMedianMs": 3.0038,
+          "plannerRunsMs": [
+            3.2812,
+            7.8815,
+            2.6673,
+            3.0038,
+            4.6142,
+            2.674,
+            1.1729,
+            1.1745,
+            23.001
+          ]
+        }
+      },
+      {
+        "name": "oneStem",
+        "inputSha256": "e4bb5f24399ad3c374cd55e91db3e61e28f7d2273bb02fb4d2f4b3c34061fbac",
+        "requests": 256,
+        "groupedSerialPairs": 13126993,
+        "equalRows": {
+          "loads": [
+            3317597,
+            3537883,
+            3105381,
+            3180100
+          ],
+          "peak": 3537883,
+          "total": 13140961,
+          "assignment": "bb4b8e5b89f1257a7057a8b9e990e3c374042bf2cff6f80db2687b948a25fde8",
+          "plannerMedianMs": 1.0974,
+          "plannerRunsMs": [
+            1.0954,
+            1.4198,
+            1.0974,
+            0.9249,
+            1.7244,
+            1.0961,
+            1.4132,
+            0.9783,
+            1.7044
+          ]
+        },
+        "weighted": {
+          "loads": [
+            3280835,
+            3272415,
+            3321395,
+            3266316
+          ],
+          "peak": 3321395,
+          "total": 13140961,
+          "assignment": "9772e09ae7fc989d124267f1fad777813a634b8f5a05f871187a905d4e6d106f",
+          "plannerMedianMs": 1.2286,
+          "plannerRunsMs": [
+            1.1312,
+            0.9977,
+            1.2286,
+            0.764,
+            12.9818,
+            1.0172,
+            1.4495,
+            2.0355,
+            1.3316
+          ]
+        },
+        "minimax": {
+          "loads": [
+            3317597,
+            3235653,
+            3321395,
+            3266316
+          ],
+          "peak": 3321395,
+          "total": 13140961,
+          "assignment": "2555abb67caddd6e77e76e7db2c892d30c499fe19ad30d9635e2f64be4cebabe",
+          "plannerMedianMs": 1.3077,
+          "plannerRunsMs": [
+            1.0905,
+            1.8642,
+            1.7302,
+            0.779,
+            1.6381,
+            1.2268,
+            1.278,
+            1.5954,
+            1.3077
+          ]
+        }
+      },
+      {
+        "name": "uniform",
+        "inputSha256": "582545e9acd7f703038af0732b03a3e8e7dadff61434d2edd4d0d30164ae7f03",
+        "requests": 256,
+        "groupedSerialPairs": 8421376,
+        "equalRows": {
+          "loads": [
+            2105344,
+            2105344,
+            2105344,
+            2105344
+          ],
+          "peak": 2105344,
+          "total": 8421376,
+          "assignment": "bb4b8e5b89f1257a7057a8b9e990e3c374042bf2cff6f80db2687b948a25fde8",
+          "plannerMedianMs": 1.4126,
+          "plannerRunsMs": [
+            1.0059,
+            8.139,
+            1.9602,
+            1.0354,
+            1.4802,
+            1.4126,
+            1.7449,
+            0.9954,
+            1.3395
+          ]
+        },
+        "weighted": {
+          "loads": [
+            2105344,
+            2105344,
+            2105344,
+            2105344
+          ],
+          "peak": 2105344,
+          "total": 8421376,
+          "assignment": "bb4b8e5b89f1257a7057a8b9e990e3c374042bf2cff6f80db2687b948a25fde8",
+          "plannerMedianMs": 1.3467,
+          "plannerRunsMs": [
+            1.3467,
+            1.4162,
+            1.3065,
+            1.4534,
+            8.5537,
+            4.8045,
+            1.1375,
+            1.101,
+            1.2338
+          ]
+        },
+        "minimax": {
+          "loads": [
+            2105344,
+            2105344,
+            2105344,
+            2105344
+          ],
+          "peak": 2105344,
+          "total": 8421376,
+          "assignment": "bb4b8e5b89f1257a7057a8b9e990e3c374042bf2cff6f80db2687b948a25fde8",
+          "plannerMedianMs": 1.2574,
+          "plannerRunsMs": [
+            1.2574,
+            1.0633,
+            3.1786,
+            1.1853,
+            1.4928,
+            1.7815,
+            1.1972,
+            1.2373,
+            1.5651
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runtime": "v24.24.0",
+    "arch": "x64",
+    "workers": 4,
+    "blockSize": 16,
+    "metric": "attentionPairs",
+    "method": "Single process planner timing only. Work counts replayed after planning. Three warmups, nine trials in rotating order.",
+    "workloads": [
+      {
+        "name": "uneven",
+        "inputSha256": "4aaf6846991ca01514de616c3e441c95c1a052378c445c9b449cd8881c46b60d",
+        "requests": 256,
+        "groupedSerialPairs": 12483230,
+        "equalRows": {
+          "loads": [
+            10040862,
+            799594,
+            953294,
+            689480
+          ],
+          "peak": 10040862,
+          "total": 12483230,
+          "assignment": "a64fd9ab60801f54be4e30963275c7d5352bec1da6d62dc7a0ea8dc2b7f3fe54",
+          "plannerMedianMs": 1.6707,
+          "plannerRunsMs": [
+            3.1745,
+            3.6151,
+            3.2865,
+            1.6651,
+            1.3443,
+            1.2803,
+            17.2565,
+            1.6707,
+            1.2312
+          ]
+        },
+        "weighted": {
+          "loads": [
+            3139846,
+            3152342,
+            3023829,
+            3186197
+          ],
+          "peak": 3186197,
+          "total": 12502214,
+          "assignment": "54306a7daccc2c3fcad8c814488289ddb3f8f830881e924b705895a60eb4990a",
+          "plannerMedianMs": 3.3097,
+          "plannerRunsMs": [
+            3.9453,
+            8.6673,
+            5.9819,
+            1.3612,
+            1.6252,
+            1.2181,
+            3.3097,
+            1.6102,
+            9.8375
+          ]
+        },
+        "minimax": {
+          "loads": [
+            3139846,
+            3152342,
+            3151922,
+            3058104
+          ],
+          "peak": 3152342,
+          "total": 12502214,
+          "assignment": "bb6587bdfe8cd6c311865ac34eae46b4e4fce1f4df24ad841302e948b7d65b3e",
+          "plannerMedianMs": 2.0666,
+          "plannerRunsMs": [
+            10.926,
+            7.6913,
+            11.3377,
+            2.0356,
+            1.6298,
+            1.2437,
+            1.7765,
+            2.0666,
+            10.9824
+          ]
+        }
+      },
+      {
+        "name": "oneStem",
+        "inputSha256": "e4bb5f24399ad3c374cd55e91db3e61e28f7d2273bb02fb4d2f4b3c34061fbac",
+        "requests": 256,
+        "groupedSerialPairs": 13126993,
+        "equalRows": {
+          "loads": [
+            3317597,
+            3537883,
+            3105381,
+            3180100
+          ],
+          "peak": 3537883,
+          "total": 13140961,
+          "assignment": "bb4b8e5b89f1257a7057a8b9e990e3c374042bf2cff6f80db2687b948a25fde8",
+          "plannerMedianMs": 1.515,
+          "plannerRunsMs": [
+            1.4797,
+            3.2881,
+            1.515,
+            1.3374,
+            1.1278,
+            1.1099,
+            5.6286,
+            2.0789,
+            8.0503
+          ]
+        },
+        "weighted": {
+          "loads": [
+            3280835,
+            3272415,
+            3321395,
+            3266316
+          ],
+          "peak": 3321395,
+          "total": 13140961,
+          "assignment": "9772e09ae7fc989d124267f1fad777813a634b8f5a05f871187a905d4e6d106f",
+          "plannerMedianMs": 1.6254,
+          "plannerRunsMs": [
+            1.5859,
+            2.2119,
+            1.6254,
+            1.7382,
+            1.2229,
+            1.1393,
+            1.3571,
+            7.3416,
+            12.2589
+          ]
+        },
+        "minimax": {
+          "loads": [
+            3317597,
+            3235653,
+            3321395,
+            3266316
+          ],
+          "peak": 3321395,
+          "total": 13140961,
+          "assignment": "2555abb67caddd6e77e76e7db2c892d30c499fe19ad30d9635e2f64be4cebabe",
+          "plannerMedianMs": 1.8641,
+          "plannerRunsMs": [
+            1.822,
+            4.1802,
+            1.945,
+            1.1489,
+            1.8641,
+            1.3857,
+            5.9361,
+            2.1615,
+            1.6214
+          ]
+        }
+      },
+      {
+        "name": "uniform",
+        "inputSha256": "582545e9acd7f703038af0732b03a3e8e7dadff61434d2edd4d0d30164ae7f03",
+        "requests": 256,
+        "groupedSerialPairs": 8421376,
+        "equalRows": {
+          "loads": [
+            2105344,
+            2105344,
+            2105344,
+            2105344
+          ],
+          "peak": 2105344,
+          "total": 8421376,
+          "assignment": "bb4b8e5b89f1257a7057a8b9e990e3c374042bf2cff6f80db2687b948a25fde8",
+          "plannerMedianMs": 1.4549,
+          "plannerRunsMs": [
+            1.3577,
+            1.3053,
+            1.6574,
+            1.7583,
+            1.4549,
+            1.3408,
+            1.2037,
+            1.5145,
+            1.9328
+          ]
+        },
+        "weighted": {
+          "loads": [
+            2105344,
+            2105344,
+            2105344,
+            2105344
+          ],
+          "peak": 2105344,
+          "total": 8421376,
+          "assignment": "bb4b8e5b89f1257a7057a8b9e990e3c374042bf2cff6f80db2687b948a25fde8",
+          "plannerMedianMs": 1.9779,
+          "plannerRunsMs": [
+            1.8898,
+            2.5473,
+            1.9779,
+            3.9492,
+            1.3781,
+            1.8185,
+            16.8005,
+            2.2777,
+            1.8488
+          ]
+        },
+        "minimax": {
+          "loads": [
+            2105344,
+            2105344,
+            2105344,
+            2105344
+          ],
+          "peak": 2105344,
+          "total": 8421376,
+          "assignment": "bb4b8e5b89f1257a7057a8b9e990e3c374042bf2cff6f80db2687b948a25fde8",
+          "plannerMedianMs": 1.958,
+          "plannerRunsMs": [
+            1.743,
+            1.6502,
+            1.4078,
+            2.219,
+            1.2933,
+            1.958,
+            2.0596,
+            4.3795,
+            2.7657
+          ]
+        }
+      }
+    ]
+  }
+]

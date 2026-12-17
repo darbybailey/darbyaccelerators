@@ -17,7 +17,7 @@ The control shows why a request planner should be optional. Without shared prefi
 
 ## Sequence packing
 
-On 4,096 synthetic lengths at capacity 2,048, next-fit in arrival order used 2,735 windows and 1,425,199 padding slots. Best-fit decreasing used **2,046 windows and 14,127 padding slots**. That is 689 fewer windows (25.2%). The token-volume lower bound is 2,040 windows. The result is not a proof of optimal packing.
+On 4,096 synthetic lengths at capacity 2,048, next-fit in arrival order used 2,735 windows and 1,425,199 padding slots. Best-fit decreasing used **2,046 windows and 14,127 padding slots**. That is 689 fewer windows (25.2%). Counting token slots gives a lower bound of 2,040. A separate [integer certificate](PROOF.md) proves that **2,046 is optimal for this batch**. The 14,127 unused slots are unavoidable when examples stay intact.
 
 To isolate planning overhead, we separately compared two implementations of the **same** best-fit decreasing policy. Every row assignment matched the full scan. Independent verification ran after the timer.
 
@@ -57,3 +57,17 @@ node measure.mjs
 [Compute methods](PROMPTS.md) · [Index methods](MEASURE.md) · [Independent packing checks](PACK.md)
 
 These experiments compare stated baselines. Any claim of leadership would require representative production workloads, competitive implementations on the same hardware and independent reproduction.
+
+## Dividing work among four cold workers
+
+[The parallel planner](LANES.md) assigns 256 synthetic requests to at most four workers in the same prefix-grouped order. Each worker starts empty and reuses complete 16-token blocks only from its preceding prompt. Equal rows splits after each 64 requests. The weighted policy cuts near quarters of cumulative single-worker attention work. The minimax policy accounts for cache restarts while minimizing the highest load. An independent replay counts causal pairs on every worker after each plan.
+
+| Synthetic batch | Equal rows, busiest | Weighted, busiest | Minimax, busiest | Minimax total | One worker total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Uneven lengths, eight groups | 10,040,862 | 3,186,197 | 3,152,342 | 12,502,214 | 12,483,230 |
+| One shared prefix | 3,537,883 | 3,321,395 | 3,321,395 | 13,140,961 | 13,126,993 |
+| Equal lengths, distinct prefixes | 2,105,344 | 2,105,344 | 2,105,344 | 8,421,376 | 8,421,376 |
+
+On the uneven batch, the peak fell **68.6% against equal rows and 1.06% against weighted cuts**. The minimax and weighted plans tied on both controls. Each paid 18,984 additional pairs on the uneven batch versus one worker. When total compute matters more than peak load, the serial plan can be preferable.
+
+Run `node measure-lanes.mjs` to repeat. [Two complete runs](lane-results.json) include the input and assignment hashes and planner timings with validation, sorting and partitioning included. The three methods rotate order across three warm-ups and nine measured trials. On the shared-prefix batch the minimax planner took 1.31 and 1.86 ms, versus 1.23 and 1.63 ms for weighted cuts. On the uneven batch it took 3.00 and 2.07 ms, versus 3.55 and 3.31 ms. Only planning was timed. These are workload counts under a cache model, with no parallel inference runs.

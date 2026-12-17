@@ -62,3 +62,12 @@ A legacy example follows. In an interactive client wait for the first response b
 | Request IDs | Safe integers or strings of up to 256 UTF-16 code units. |
 
 `notifications/cancelled` suppresses a queued call or an unsent reply once the server receives it. Running synchronous computations may complete before cancellation is read. The server does not interrupt an already running worker job. A host that requires an absolute deadline should enforce its own timeout on the subprocess.
+
+## Additional planning options
+
+Both local transports accept these arguments. Tool schemas on the running server specify the full limits.
+
+- For `darby_pack`, try `{"lengths":[6,6,6],"capacity":10,"certificate":{"capacity":10,"steps":[[0,0],[6,1]]}}`. Check `bounds.optimal` and `bounds.lowerBound`. Omit the certificate to use the quick bounds alone. [Proof and limits](PROOF.md).
+- For `darby_prefix`, try `{"sequences":[[1,2],[1,3],[2,3],[2,4]],"pool":{"workers":2}}`. Compare `pool.peak`, `pool.total` and `pool.extra`. Optional pool fields are `order` and `metric`. The parent result describes the single-worker plan. [Worker assumptions](LANES.md).
+
+Neither call launches an optimizer or a model worker. Use synthetic token IDs while evaluating a client.

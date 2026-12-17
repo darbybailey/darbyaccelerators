@@ -68,16 +68,25 @@ tool('darby_region','Count points in a box. West greater than east crosses the a
     }
     return {count};
   });
-tool('darby_pack','Pack pre-tokenized lengths into fixed capacity bins. Reject oversized items. Return verified row assignments and padding.',
-  obj({lengths:array(int(1,1000000),20000),capacity:int(1,1000000)}),async a=>{
-    const {packLengths,verifyPacking}=await import('./pack.mjs');
+tool('darby_pack','Pack pre-tokenized lengths into fixed capacity bins. Reject oversized items. Return assignments, padding and verified bounds. Optionally check a weight certificate.',
+  obj({lengths:array(int(1,1000000),20000),capacity:int(1,1000000),
+    certificate:obj({capacity:int(1,1000000),steps:array(array(int(0,1000000),2,2),4097,2)})},
+    ['lengths','capacity']),async a=>{
+    const {packLengths}=await import('./pack.mjs');
+    const {certifyPacking}=await import('./packing-proof.mjs');
     const plan=packLengths(a.lengths,a.capacity);
-    if(!verifyPacking(a.lengths,a.capacity,plan)) throw Error();
+    plan.bounds=certifyPacking(a.lengths,a.capacity,plan,a.certificate);
     return plan;
   });
-tool('darby_prefix','Plan a reorderable batch of independent token ID sequences within one trust domain for prefix reuse. Outputs positions and estimates only.',
-  obj({sequences:array(array(int(0,4294967295),16384,1),2048),blockSize:int(1,16384)},['sequences']),
-  async a=>(await import('./prompt.mjs')).planPrefixes(a.sequences,a.blockSize));
+tool('darby_prefix','Plan a reorderable batch of independent token ID sequences within one trust domain for prefix reuse. Optional worker pool for peak load planning. Outputs positions and estimates only.',
+  obj({sequences:array(array(int(0,4294967295),16384,1),2048),blockSize:int(1,16384),
+    pool:obj({workers:int(1,2048),order:{type:'string',enum:['arrival','grouped']},
+      metric:{type:'string',enum:['prefillTokens','attentionPairs']}},['workers'])},['sequences']),
+  async a=>{
+    const plan=(await import('./prompt.mjs')).planPrefixes(a.sequences,a.blockSize);
+    if(a.pool)plan.pool=(await import('./lanes.mjs')).planLanes(a.sequences,{...a.pool,blockSize:a.blockSize});
+    return plan;
+  });
 tool('darby_budget','Select optional context blocks by integer utility under a token budget. Required blocks always stay. Caller reviews omissions.',
   obj({blocks:array(obj({tokens:int(1,65536),utility:int(0,1000000),required:{type:'boolean'}},['tokens','utility']),256),budget:int(0,65536)}),
   async a=>(await import('./prompt.mjs')).selectContext(a.blocks,a.budget));

@@ -1,6 +1,9 @@
 // Apache-2.0. Volatile draft state. The exported report excludes user inputs.
 import {planPrefixes, selectContext} from './prompt.mjs';
-import {packLengths, verifyPacking} from './pack.mjs';
+import {packLengths} from './pack.mjs';
+import {certifyPacking} from './packing-proof.mjs';
+import {planLanes} from './lanes.mjs';
+import {packingSample} from './packing-sample.mjs';
 
 const get = id => document.getElementById(id);
 const text = (id, value) => { get(id).textContent = value; };
@@ -24,8 +27,8 @@ const methods = {
     help: 'Enter one positive token count per example. Separate counts with spaces or commas, or paste a flat JSON array.',
     parameter: 'Window capacity',
     units: 'Usable tokens in each window. Include separators in the example lengths.',
-    title: 'Window fill', views: ['Original', 'Packed'],
-    assumptions: 'The baseline pads each example to a full window. Best-fit decreasing keeps examples intact but can change their order. Verify attention masks and example boundaries in your runtime.',
+    title: 'Window fill', views: ['Next fit', 'Packed'],
+    assumptions: 'Next fit fills a window in arrival order and opens a new one when the next example will not fit. Best-fit decreasing keeps examples intact but can change their order. Verify attention masks and example boundaries in your runtime.',
     calculate: packing
   },
   context: {
@@ -42,7 +45,7 @@ const methods = {
 
 const drafts = {};
 let active, report;
-const rows = get('rows'), limit = get('limit');
+const rows = get('rows'), limit = get('limit'), proof = get('proof');
 function example(id) {
   const source = methods[id];
   return {rows: source.rows, limit: String(source.limit), planned: true};
@@ -72,31 +75,67 @@ function prefixes(input, size, planned) {
   if (input.some(row => !Array.isArray(row) || !row.length || row.length > 512))
     throw Error('Use 1 to 512 integer token IDs in each prompt.');
   const result = planPrefixes(input, size);
-  const before = result.original.prefillTokens, after = result.planned.prefillTokens;
+  const workers = Number(get('workers').value);
+  const pool = planLanes(input, {workers, blockSize:size});
+  result.pool = pool;
   const view = planned ? result.planned : result.original;
+  const before = result.original.prefillTokens, after = result.planned.prefillTokens;
   const max = Math.max(...input.map(row => row.length));
   const order = planned ? result.order : input.map((_, i) => i);
   return {
     result, number: result.fewerPrefillTokens, unit: result.fewerPrefillTokens === 1 ? 'fewer prefill token' : 'fewer prefill tokens',
-    detail: fmt(before) + ' originally, ' + fmt(after) + ' planned · ' + percent((before - after) / before) + ' reduction',
+    detail: fmt(before) + ' originally, ' + fmt(after) + ' planned on one worker · ' + percent((before - after) / before) + ' reduction',
     legend: [['gold', 'Reused'], ['blue', 'New tokens']],
     bars: order.map((i, pos) => {
       const hit = view.reuse[pos], n = input[i].length;
       return ['P' + (i + 1), max, [[hit, 'gold'], [n - hit, 'blue']], hit + ' / ' + n, 'tokens reused'];
     }),
-    note: fmt(view.reused) + ' of ' + fmt(result.totalTokens) + ' tokens reused in this order. The plan removes ' +
-      fmt(result.fewerAttentionPairs) + ' modeled causal attention pairs.'
+    note: fmt(view.reused) + ' of ' + fmt(result.totalTokens) + ' tokens reused in this order with one worker. ' +
+      fmt(result.fewerAttentionPairs) + ' fewer modeled attention pairs in the single-worker plan.'
   };
 }
 function packing(input, capacity, planned) {
   const result = packLengths(input, capacity);
-  verifyPacking(input, capacity, result);
+  const raw = proof.value.trim();
+  let certificate = null;
+  try {
+    if (raw) {
+      if (raw.length > 160000) throw Error('The weight certificate is too long.');
+      try { certificate = JSON.parse(raw); } catch { throw Error('Check the weight certificate JSON.'); }
+      if (!certificate) throw Error('Enter a certificate object or clear the field.');
+    }
+    result.bounds = certifyPacking(input, capacity, result, certificate);
+  } catch (error) {
+    get('weights').open = true;
+    proof.setAttribute('aria-invalid', 'true');
+    throw error;
+  }
+  if (certificate) {
+    // Do not export arbitrary extra metadata from pasted JSON.
+    result.certificate = {capacity, steps: certificate.steps};
+  }
+  const bounds = result.bounds;
+  const verdict = bounds.optimal
+    ? 'Minimum proven at ' + fmt(bounds.windows) + (bounds.windows === 1 ? ' window.' : ' windows.')
+    : 'At least ' + fmt(bounds.lowerBound) + (bounds.lowerBound === 1 ? ' window is' : ' windows are') +
+      ' necessary. Optimality remains open.';
+  const weight = bounds.weight ? ' Total weight ' + fmt(bounds.weight.total) +
+    ' at ' + fmt(bounds.weight.limit) + ' per window.' : '';
   const n = input.length, count = result.binCount;
-  const windows = planned ? result.bins : input.map((_, i) => [i]);
-  const before = capacity * n;
+  const baseline = [];
+  let free = 0;
+  for (let i = 0; i < n; i++) {
+    if (input[i] > free) { baseline.push([]); free = capacity; }
+    baseline.at(-1).push(i);
+    free -= input[i];
+  }
+  const windows = planned ? result.bins : baseline;
+  const before = capacity * baseline.length;
+  const delta = baseline.length - count;
+  result.nextFit = {binCount:baseline.length, paddingTokens:before-result.totalTokens};
   return {
-    result, number: n - count, unit: n - count === 1 ? 'fewer window' : 'fewer windows',
-    detail: fmt(n) + ' originally, ' + fmt(count) + ' packed · ' + percent(result.utilization) + ' utilization',
+    result, number: Math.abs(delta), unit: (delta < 0 ? 'more' : 'fewer') + (Math.abs(delta) === 1 ? ' window' : ' windows'),
+    detail: fmt(baseline.length) + ' by next fit, ' + fmt(count) + ' packed · ' + percent(result.utilization) + ' utilization',
     legend: [['gold','Example'],['blue','Next example'],['ghost','Padding']],
     bars: windows.map((ids, i) => {
       const used = ids.reduce((sum, id) => sum + input[id], 0);
@@ -104,8 +143,8 @@ function packing(input, capacity, planned) {
       segments.push([capacity - used, 'ghost']);
       return ['W' + (i + 1), capacity, segments, fmt(used), 'tokens from rows ' + ids.map(n => n + 1).join(', ')];
     }),
-    note: fmt(before - result.totalTokens) + ' padding tokens originally, ' + fmt(result.paddingTokens) +
-      ' packed. Assignment verified. The minimum by volume is ' + fmt(result.lowerBound) + ' windows.'
+    note: fmt(before - result.totalTokens) + ' padding tokens by next fit, ' + fmt(result.paddingTokens) +
+      ' packed. Assignment verified. ' + verdict + weight
   };
 }
 function context(input, budget, byTokens) {
@@ -180,11 +219,14 @@ function render() {
   get('more').disabled = limit.valueAsNumber >= spec.max;
   report = null;
   get('save').disabled = true;
+  get('parallel').hidden = true;
+  text('worker-detail','');
   get('bars').replaceChildren();
   get('legend').replaceChildren();
   for (const id of ['headline','unit','detail','json','note','error']) text(id, '');
   rows.removeAttribute('aria-invalid');
   limit.removeAttribute('aria-invalid');
+  proof.removeAttribute('aria-invalid');
   try {
     const amount = limit.valueAsNumber;
     if (!Number.isSafeInteger(amount) || amount < spec.min || amount > spec.max) {
@@ -192,6 +234,13 @@ function render() {
       throw Error('Choose a whole number from ' + fmt(spec.min) + ' to ' + fmt(spec.max) + '.');
     }
     const view = spec.calculate(parse(rows.value), amount, draft.planned);
+    if (active === 'prefix' && view.result.pool.workers > 1) {
+      const {lanes, peak, total, extra} = view.result.pool;
+      get('parallel').hidden = false;
+      text('worker-detail', fmt(lanes.length) + (lanes.length === 1 ? ' worker used. ' : ' workers used. ') +
+        'Busiest worker ' + fmt(peak.prefillTokens) + ' prefill tokens. Total ' + fmt(total.prefillTokens) +
+        ', including ' + fmt(extra.prefillTokens) + ' repeated across workers. No timing estimate.');
+    }
     text('headline', fmt(view.number));
     text('unit', view.unit);
     text('detail', view.detail);
@@ -215,7 +264,7 @@ function render() {
     text('json', JSON.stringify(report, null, 2));
     get('save').disabled = false;
   } catch (e) {
-    if (!limit.hasAttribute('aria-invalid')) rows.setAttribute('aria-invalid', 'true');
+    if (!limit.hasAttribute('aria-invalid') && !proof.hasAttribute('aria-invalid')) rows.setAttribute('aria-invalid', 'true');
     text('headline', '—');
     text('unit', 'Check the inputs');
     text('error', e.message);
@@ -223,6 +272,8 @@ function render() {
 }
 function activate(id) {
   active = id;
+  get('certification').hidden = id !== 'pack';
+  get('pool').hidden = id !== 'prefix';
   for (const tab of tabs) {
     tab.setAttribute('aria-selected', String(tab.id === id));
     tab.tabIndex = tab.id === id ? 0 : -1;
@@ -254,7 +305,8 @@ for (const [i, tab] of tabs.entries()) {
     activate(tabs[target].id);
   });
 }
-for (const item of [rows, limit]) item.addEventListener('input', render);
+get('workers').addEventListener('change', render);
+for (const item of [rows, limit, proof]) item.addEventListener('input', render);
 for (const [id, delta] of [['less', -1], ['more', 1]]) {
   get(id).addEventListener('click', () => {
     const spec=methods[active], n=limit.valueAsNumber;
@@ -262,7 +314,23 @@ for (const [id, delta] of [['less', -1], ['more', 1]]) {
     render();
   });
 }
-get('reset').addEventListener('click', () => { drafts[active] = example(active); activate(active); });
+get('reset').addEventListener('click', () => {
+  if (active === 'prefix') get('workers').value = '1';
+  if (active === 'pack') {
+    proof.value = '';
+    get('weights').open = false;
+  }
+  drafts[active] = example(active);
+  activate(active);
+});
+get('sample').addEventListener('click', () => {
+  const sample = packingSample();
+  drafts.pack = {rows: sample.lengths.join(' '), limit: String(sample.capacity), planned: true};
+  proof.value = JSON.stringify(sample.certificate);
+  get('weights').open = true;
+  activate('pack');
+});
+get('clear').addEventListener('click', () => { proof.value = ''; render(); });
 for (const id of ['baseline', 'planned']) {
   get(id).addEventListener('click', () => {drafts[active].planned = id === 'planned'; render();});
 }

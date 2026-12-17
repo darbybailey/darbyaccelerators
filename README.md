@@ -7,6 +7,8 @@ Small, optional tools for doing less repeated computation. Plan a prompt batch, 
 | If you need to… | Start here | Check before using it |
 | --- | --- | --- |
 | Reuse repeated prompt prefixes | [Prefix scheduler](PROMPTS.md) | Only reorder independent requests within a single compatible cache and trust domain. |
+| Balance parallel requests | [Cold worker planner](LANES.md) | Lower peak load can increase total work. |
+| Check whether fewer windows are possible | [Packing certificate](PROOF.md) | A zero gap proves the minimum for this batch only. |
 | Fit context into a token limit | [Context selector](PROMPTS.md) | Lock required instructions and review all omissions. |
 | Fit token sequences into fewer windows | [Packing and independent verifier](PACK.md) | Compare window count and padding. No oversized item is silently cut. |
 | Materialize segmented training inputs | [Batch layout](LAYOUT.md) | The attention kernel must honor every segment boundary. |
@@ -25,7 +27,7 @@ Use Node.js 22 or newer for the command line tools. For the optional browser int
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Select **Prefix reuse**, **Window packing** or **Context budget**. Start with synthetic values. The page works independently of the API and MCP server. Keep real token IDs and exported plans private.
+Select **Prefix reuse**, **Window packing** or **Context budget**. Start with synthetic values. Try **Window packing → Try the 4,096-example proof** to check an optimal allocation, or increase **Worker limit** in **Prefix reuse** to see the added cost of restarting a cache. The page works independently of the API and MCP server. Keep real token IDs and exported plans private.
 
 ## Use a module
 
@@ -58,6 +60,8 @@ node --test --test-concurrency=1 *.test.mjs
 node benchmark.mjs
 node measure.mjs
 node compute.mjs
+node certify.mjs --example
+node measure-lanes.mjs
 ```
 
 [Benchmark results](RESULTS.md) include controls where a scan or the original order can win. [Measurement notes](MEASURE.md) explain warm-up, separate construction costs and synthetic distributions. The [compute experiment](PROMPTS.md) tests an actual small CPU kernel with identical outputs. It measures neither production inference nor monetary savings. The optional browser checks use Python Playwright and Chromium via `python3 lab.test.py`.

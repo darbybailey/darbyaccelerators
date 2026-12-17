@@ -35,3 +35,18 @@ test('One-off and batched paths agree at closed edges and across the seam',async
   await assert.rejects(callTool('darby_replay',{times:[],available:[],start:2,end:1,cutoffs:[]}));
   await assert.rejects(callTool('darby_region',{...points,east:200}));
 });
+
+test('optional pool and proof checks remain inside the validated dispatcher',async()=>{
+  const sequences=[[73301,2],[73301,3],[73302,2],[73302,3]];
+  const plan=await callTool('darby_prefix',{sequences,pool:{workers:2}});
+  assert.equal(plan.pool.peak.prefillTokens,3);
+  assert.equal(plan.pool.extra.prefillTokens,0);
+  assert.ok(!JSON.stringify(plan).includes('73301'));
+  await assert.rejects(callTool('darby_prefix',{sequences,pool:{workers:1,order:'unknown'}}));
+  await assert.rejects(callTool('darby_prefix',{sequences,pool:{workers:0}}));
+  const input={lengths:[6,6,6],capacity:10};
+  const plan2=await callTool('darby_pack',{...input,certificate:{capacity:10,steps:[[0,0],[6,1]]}});
+  assert.equal(plan2.bounds.lowerBound,3);
+  assert.ok(plan2.bounds.optimal);
+  await assert.rejects(callTool('darby_pack',{...input,certificate:{capacity:10,steps:[[0,0],[5,1]]}}));
+});

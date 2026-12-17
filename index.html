@@ -41,6 +41,26 @@
           </div>
         </div>
         <p id="units"></p>
+        <div id="pool" hidden>
+          <div class="line amount">
+            <label for="workers">Worker limit</label>
+            <select id="workers" aria-describedby="worker-hint">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>8</option><option>16</option><option>32</option><option>64</option>
+            </select>
+          </div>
+          <p id="worker-hint">Each worker starts with an empty cache. Compare the busiest worker with the total work.</p>
+        </div>
+        <div id="certification" hidden>
+          <button id="sample" type="button">Try the 4,096-example proof</button>
+          <details id="weights">
+            <summary>Optional weight certificate</summary>
+            <p id="hint">Paste the JSON from find_bound.py to check a stronger lower bound. Leave blank for the built-in checks.</p>
+            <label class="sr" for="proof">Weight certificate</label>
+            <textarea id="proof" rows="3" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="hint error"></textarea>
+            <button id="clear" type="button">Clear certificate</button>
+          </details>
+        </div>
         <p id="error" role="alert"></p>
       </div>
       <div class="headline">
@@ -48,6 +68,7 @@
         <div role="status" aria-live="polite" aria-atomic="true">
           <div class="metric"><strong id="headline"></strong> <span id="unit"></span></div>
           <p id="detail"></p>
+          <div id="parallel" hidden><h2>Parallel plan</h2><p id="worker-detail"></p></div>
         </div>
       </div>
       <div class="plot">
