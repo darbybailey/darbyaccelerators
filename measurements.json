@@ -1,0 +1,1838 @@
+{
+  "compute": [
+    {
+      "runtime": "v24.24.0",
+      "arch": "x64",
+      "samples": 5,
+      "warmups": 1,
+      "method": "CPU single-head synthetic work. Times include prefix planning or bin construction. Verification runs after timing.",
+      "attention": [
+        {
+          "groups": 8,
+          "requests": 96,
+          "tokensPerRequest": 128,
+          "blockSize": 16,
+          "allOutputsEqual": true,
+          "inputSha256": "9ed4a7ddced52303e437fa2bcb1588f3f4256aa349ec0bb7bdb47fb8a299400d",
+          "outputSha256": "720047c2fd8982126d4aa1ce74a21854dc449a5133581919b65bbdf6cd8e9956",
+          "baselinePairs": 792576,
+          "plannedPairs": 235712,
+          "fewerPrefillTokens": 9856,
+          "time": {
+            "baselineMedianMs": 46.202,
+            "plannedMedianMs": 25.917,
+            "ratio": 1.783,
+            "runsMs": [
+              [
+                66.415,
+                53.866,
+                41.901,
+                46.202,
+                45.455
+              ],
+              [
+                50.984,
+                25.917,
+                14.456,
+                27.192,
+                15.096
+              ]
+            ]
+          }
+        },
+        {
+          "groups": 96,
+          "requests": 96,
+          "tokensPerRequest": 128,
+          "blockSize": 16,
+          "allOutputsEqual": true,
+          "inputSha256": "c13c9313112bad57ba3f39c3755a38617004646ea3c672cd4e21206abc6d6d0e",
+          "outputSha256": "bd93d6a4eb428eec5fb99bc0f313dd3a24492b6501fdb9495afe2fac6cc41949",
+          "baselinePairs": 792576,
+          "plannedPairs": 792576,
+          "fewerPrefillTokens": 0,
+          "time": {
+            "baselineMedianMs": 52.197,
+            "plannedMedianMs": 50.731,
+            "ratio": 1.029,
+            "runsMs": [
+              [
+                56.095,
+                45.067,
+                52.197,
+                40.971,
+                62.423
+              ],
+              [
+                47.597,
+                50.731,
+                47.241,
+                58.824,
+                53.337
+              ]
+            ]
+          }
+        }
+      ],
+      "packing": {
+        "rows": 4096,
+        "capacity": 2048,
+        "arrivalNextFitWindows": 2735,
+        "bestFitWindows": 2046,
+        "lowerBound": 2040,
+        "sameBestFitAssignment": true,
+        "inputSha256": "2ffb7f19b08e216d4d2fe2c0a092d9f74c1cb77f944472fd0c2d89719b4309e6",
+        "outputSha256": "de6aa092a97f11e822ef6b90dd6a3cc35039ae792580ac95953c650c9f8106d5",
+        "arrivalNextFitPadding": 1425199,
+        "bestFitPadding": 14127,
+        "timeAgainstFullBestFitScan": {
+          "baselineMedianMs": 77.836,
+          "plannedMedianMs": 1.467,
+          "ratio": 53.055,
+          "runsMs": [
+            [
+              65.355,
+              77.158,
+              82.943,
+              84.534,
+              77.836
+            ],
+            [
+              1.483,
+              1.181,
+              5.587,
+              1.056,
+              1.467
+            ]
+          ]
+        }
+      },
+      "context": {
+        "budget": 3000,
+        "requiredTokens": 1000,
+        "totalTokens": 4800,
+        "used": 3000,
+        "utility": 10,
+        "available": 0,
+        "selected": [
+          0,
+          2,
+          3
+        ],
+        "omitted": [
+          1
+        ],
+        "reviewRequired": true
+      }
+    },
+    {
+      "runtime": "v24.24.0",
+      "arch": "x64",
+      "samples": 5,
+      "warmups": 1,
+      "method": "CPU single-head synthetic work. Times include prefix planning or bin construction. Verification runs after timing.",
+      "attention": [
+        {
+          "groups": 8,
+          "requests": 96,
+          "tokensPerRequest": 128,
+          "blockSize": 16,
+          "allOutputsEqual": true,
+          "inputSha256": "9ed4a7ddced52303e437fa2bcb1588f3f4256aa349ec0bb7bdb47fb8a299400d",
+          "outputSha256": "720047c2fd8982126d4aa1ce74a21854dc449a5133581919b65bbdf6cd8e9956",
+          "baselinePairs": 792576,
+          "plannedPairs": 235712,
+          "fewerPrefillTokens": 9856,
+          "time": {
+            "baselineMedianMs": 59.665,
+            "plannedMedianMs": 11.56,
+            "ratio": 5.162,
+            "runsMs": [
+              [
+                67.392,
+                61.127,
+                51.95,
+                48.522,
+                59.665
+              ],
+              [
+                16.003,
+                10.936,
+                11.512,
+                29.645,
+                11.56
+              ]
+            ]
+          }
+        },
+        {
+          "groups": 96,
+          "requests": 96,
+          "tokensPerRequest": 128,
+          "blockSize": 16,
+          "allOutputsEqual": true,
+          "inputSha256": "c13c9313112bad57ba3f39c3755a38617004646ea3c672cd4e21206abc6d6d0e",
+          "outputSha256": "bd93d6a4eb428eec5fb99bc0f313dd3a24492b6501fdb9495afe2fac6cc41949",
+          "baselinePairs": 792576,
+          "plannedPairs": 792576,
+          "fewerPrefillTokens": 0,
+          "time": {
+            "baselineMedianMs": 22.787,
+            "plannedMedianMs": 25.279,
+            "ratio": 0.901,
+            "runsMs": [
+              [
+                25.363,
+                21.646,
+                22.238,
+                24.924,
+                22.787
+              ],
+              [
+                25.197,
+                23.757,
+                27.681,
+                25.279,
+                35.682
+              ]
+            ]
+          }
+        }
+      ],
+      "packing": {
+        "rows": 4096,
+        "capacity": 2048,
+        "arrivalNextFitWindows": 2735,
+        "bestFitWindows": 2046,
+        "lowerBound": 2040,
+        "sameBestFitAssignment": true,
+        "inputSha256": "2ffb7f19b08e216d4d2fe2c0a092d9f74c1cb77f944472fd0c2d89719b4309e6",
+        "outputSha256": "de6aa092a97f11e822ef6b90dd6a3cc35039ae792580ac95953c650c9f8106d5",
+        "arrivalNextFitPadding": 1425199,
+        "bestFitPadding": 14127,
+        "timeAgainstFullBestFitScan": {
+          "baselineMedianMs": 38.869,
+          "plannedMedianMs": 1.212,
+          "ratio": 32.057,
+          "runsMs": [
+            [
+              38.869,
+              44.781,
+              36.775,
+              45.275,
+              36.782
+            ],
+            [
+              2.277,
+              1.212,
+              1.663,
+              1.069,
+              1.204
+            ]
+          ]
+        }
+      },
+      "context": {
+        "budget": 3000,
+        "requiredTokens": 1000,
+        "totalTokens": 4800,
+        "used": 3000,
+        "utility": 10,
+        "available": 0,
+        "selected": [
+          0,
+          2,
+          3
+        ],
+        "omitted": [
+          1
+        ],
+        "reviewRequired": true
+      }
+    }
+  ],
+  "indexes": [
+    {
+      "format": "darby-measure/1",
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64",
+      "quick": false,
+      "warmups": 1,
+      "measuredRuns": 5,
+      "cases": [
+        {
+          "index": "time",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73173,
+          "inputSha256": "d5ed8c02d1ec12c72d3d067b5b8cb7d99251621ce5d61eca70b4c2ed34c9300e",
+          "resultSha256": "0d9662163bebee71b60d9833aed9040d96d57dd003e57dc9e2e4a3ebf7912ba5",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.017788999999993393,
+              "median": 0.11813000000000784,
+              "p90": 0.15005700000000388,
+              "max": 0.15005700000000388,
+              "mad": 0.03192699999999604
+            },
+            "build": {
+              "min": 0.6447760000000358,
+              "median": 0.9362800000000107,
+              "p90": 8.108148000000028,
+              "max": 8.108148000000028,
+              "mad": 0.2915039999999749
+            },
+            "query": {
+              "min": 0.008399999999994634,
+              "median": 0.012560000000007676,
+              "p90": 0.023930999999947744,
+              "max": 0.023930999999947744,
+              "mad": 0.004160000000013042
+            },
+            "buildAndQuery": {
+              "min": 0.6531760000000304,
+              "median": 0.9488400000000183,
+              "p90": 8.12535600000001,
+              "max": 8.12535600000001,
+              "mad": 0.29566399999998794
+            }
+          },
+          "speedupIncludingBuild": 0.12449938872729391,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.15005700000000388,
+              "build": 8.108148000000028,
+              "query": 0.01720799999998235,
+              "buildAndQuery": 8.12535600000001
+            },
+            {
+              "scanFirst": false,
+              "build": 0.8519600000000196,
+              "query": 0.010549000000025899,
+              "buildAndQuery": 0.8625090000000455,
+              "scan": 0.1252929999999992
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.11813000000000784,
+              "build": 0.9362800000000107,
+              "query": 0.012560000000007676,
+              "buildAndQuery": 0.9488400000000183
+            },
+            {
+              "scanFirst": false,
+              "build": 4.948320000000024,
+              "query": 0.023930999999947744,
+              "buildAndQuery": 4.9722509999999716,
+              "scan": 0.02325300000001107
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.017788999999993393,
+              "build": 0.6447760000000358,
+              "query": 0.008399999999994634,
+              "buildAndQuery": 0.6531760000000304
+            }
+          ]
+        },
+        {
+          "index": "time",
+          "workload": "repeated",
+          "rows": 50000,
+          "queries": 512,
+          "seed": 73174,
+          "inputSha256": "e5997608ddd5345b2d10cbf21cc05b8f755c9ff1590e51a3eb772ba48644a384",
+          "resultSha256": "0385ad682dad3d4ffb3f5e5716415c61c78f28110acbeed602cbe154fc5042b5",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 414.57023700000013,
+              "median": 424.5010570000002,
+              "p90": 538.576771,
+              "max": 538.576771,
+              "mad": 9.93082000000004
+            },
+            "build": {
+              "min": 3.8540230000000975,
+              "median": 6.8444199999999,
+              "p90": 19.135082999999668,
+              "max": 19.135082999999668,
+              "mad": 1.5349710000002688
+            },
+            "query": {
+              "min": 0.0824760000000424,
+              "median": 0.36402399999997215,
+              "p90": 15.11178400000017,
+              "max": 15.11178400000017,
+              "mad": 0.28154799999992974
+            },
+            "buildAndQuery": {
+              "min": 4.065463000000136,
+              "median": 7.208443999999872,
+              "p90": 34.24686699999984,
+              "max": 34.24686699999984,
+              "mad": 3.142980999999736
+            }
+          },
+          "speedupIncludingBuild": 58.88941594052859,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 498.32872900000007,
+              "build": 8.379391000000169,
+              "query": 14.293511999999964,
+              "buildAndQuery": 22.672903000000133
+            },
+            {
+              "scanFirst": false,
+              "build": 3.8540230000000975,
+              "query": 0.2114400000000387,
+              "buildAndQuery": 4.065463000000136,
+              "scan": 414.57023700000013
+            },
+            {
+              "scanFirst": true,
+              "scan": 424.5010570000002,
+              "build": 6.8444199999999,
+              "query": 0.36402399999997215,
+              "buildAndQuery": 7.208443999999872
+            },
+            {
+              "scanFirst": false,
+              "build": 6.595686000000114,
+              "query": 0.0824760000000424,
+              "buildAndQuery": 6.678162000000157,
+              "scan": 420.98053600000003
+            },
+            {
+              "scanFirst": true,
+              "scan": 538.576771,
+              "build": 19.135082999999668,
+              "query": 15.11178400000017,
+              "buildAndQuery": 34.24686699999984
+            }
+          ]
+        },
+        {
+          "index": "facet",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73175,
+          "inputSha256": "62b0611a66b2696778bf53167725865b36f3064891512c8129e5b60404870477",
+          "resultSha256": "66e7ff50b3d423ac1608a1c537613e5b87b1f516283b7bb49c91cd6af1bb412f",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.02164600000014616,
+              "median": 0.06923700000015742,
+              "p90": 0.10458100000005288,
+              "max": 0.10458100000005288,
+              "mad": 0.035292999999910535
+            },
+            "build": {
+              "min": 0.27776300000004994,
+              "median": 0.32798000000002503,
+              "p90": 0.5354449999999815,
+              "max": 0.5354449999999815,
+              "mad": 0.05021699999997509
+            },
+            "query": {
+              "min": 0.040196999999807304,
+              "median": 0.056714999999712745,
+              "p90": 0.08823500000016793,
+              "max": 0.08823500000016793,
+              "mad": 0.01651799999990544
+            },
+            "buildAndQuery": {
+              "min": 0.3285000000000764,
+              "median": 0.403646000000208,
+              "p90": 0.6236800000001494,
+              "max": 0.6236800000001494,
+              "mad": 0.07514600000013161
+            }
+          },
+          "speedupIncludingBuild": 0.17152901304638654,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.10458100000005288,
+              "build": 0.5354449999999815,
+              "query": 0.08823500000016793,
+              "buildAndQuery": 0.6236800000001494
+            },
+            {
+              "scanFirst": false,
+              "build": 0.32798000000002503,
+              "query": 0.07566600000018298,
+              "buildAndQuery": 0.403646000000208,
+              "scan": 0.10453000000006796
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.06923700000015742,
+              "build": 0.27776300000004994,
+              "query": 0.050737000000026455,
+              "buildAndQuery": 0.3285000000000764
+            },
+            {
+              "scanFirst": false,
+              "build": 0.4348939999999857,
+              "query": 0.056714999999712745,
+              "buildAndQuery": 0.4916089999996984,
+              "scan": 0.05118399999992107
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.02164600000014616,
+              "build": 0.3057410000001255,
+              "query": 0.040196999999807304,
+              "buildAndQuery": 0.3459379999999328
+            }
+          ]
+        },
+        {
+          "index": "facet",
+          "workload": "repeated",
+          "rows": 50000,
+          "queries": 512,
+          "seed": 73176,
+          "inputSha256": "0dbbfc3c712f5f0fa49aee55857aa4530f694032909ccf810ce744bdb5fe415c",
+          "resultSha256": "fc48131cbb6322c6206bd7e01f3de3a43625115b7b9148f54ec7534a81e4cd5a",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 252.1159120000002,
+              "median": 311.6342420000001,
+              "p90": 360.65569400000004,
+              "max": 360.65569400000004,
+              "mad": 49.021451999999954
+            },
+            "build": {
+              "min": 7.649202999999943,
+              "median": 7.952404999999999,
+              "p90": 132.1157489999996,
+              "max": 132.1157489999996,
+              "mad": 0.3032020000000557
+            },
+            "query": {
+              "min": 38.8432899999998,
+              "median": 47.296817000000374,
+              "p90": 91.97812299999987,
+              "max": 91.97812299999987,
+              "mad": 8.453527000000577
+            },
+            "buildAndQuery": {
+              "min": 46.49249299999974,
+              "median": 67.68673500000023,
+              "p90": 172.95388699999967,
+              "max": 172.95388699999967,
+              "mad": 21.194242000000486
+            }
+          },
+          "speedupIncludingBuild": 4.604066690467476,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 360.65569400000004,
+              "build": 7.952404999999999,
+              "query": 47.296817000000374,
+              "buildAndQuery": 55.24922200000037
+            },
+            {
+              "scanFirst": false,
+              "build": 132.1157489999996,
+              "query": 40.83813800000007,
+              "buildAndQuery": 172.95388699999967,
+              "scan": 333.5325589999993
+            },
+            {
+              "scanFirst": true,
+              "scan": 255.54309100000046,
+              "build": 7.812500999999429,
+              "query": 59.8742340000008,
+              "buildAndQuery": 67.68673500000023
+            },
+            {
+              "scanFirst": false,
+              "build": 7.649202999999943,
+              "query": 38.8432899999998,
+              "buildAndQuery": 46.49249299999974,
+              "scan": 252.1159120000002
+            },
+            {
+              "scanFirst": true,
+              "scan": 311.6342420000001,
+              "build": 22.19876899999963,
+              "query": 91.97812299999987,
+              "buildAndQuery": 114.1768919999995
+            }
+          ]
+        },
+        {
+          "index": "series",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73177,
+          "inputSha256": "906208f495884f49fd87b59851556396ee0f6ace2d740636e08637a5b40fbe12",
+          "resultSha256": "548b4c16ec9946696ee3257251529b9838741e21834724820e9696b0439b8a13",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.054926000000705244,
+              "median": 0.06595999999990454,
+              "p90": 0.24537299999974493,
+              "max": 0.24537299999974493,
+              "mad": 0.011033999999199295
+            },
+            "build": {
+              "min": 0.3279370000000199,
+              "median": 0.4896599999992759,
+              "p90": 5.489301999999952,
+              "max": 5.489301999999952,
+              "mad": 0.11470699999972567
+            },
+            "query": {
+              "min": 0.05929699999978766,
+              "median": 0.1892040000002453,
+              "p90": 0.28349100000014005,
+              "max": 0.28349100000014005,
+              "mad": 0.057071000000178174
+            },
+            "buildAndQuery": {
+              "min": 0.5040450000005876,
+              "median": 0.6788639999995212,
+              "p90": 5.54859899999974,
+              "max": 5.54859899999974,
+              "mad": 0.17469600000003993
+            }
+          },
+          "speedupIncludingBuild": 0.09716231822566974,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.08230399999956717,
+              "build": 0.5700689999994211,
+              "query": 0.28349100000014005,
+              "buildAndQuery": 0.8535599999995611
+            },
+            {
+              "scanFirst": false,
+              "build": 0.4896599999992759,
+              "query": 0.1892040000002453,
+              "buildAndQuery": 0.6788639999995212,
+              "scan": 0.24537299999974493
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.054926000000705244,
+              "build": 0.37495299999955023,
+              "query": 0.24627500000042346,
+              "buildAndQuery": 0.6212279999999737
+            },
+            {
+              "scanFirst": false,
+              "build": 0.3279370000000199,
+              "query": 0.1761080000005677,
+              "buildAndQuery": 0.5040450000005876,
+              "scan": 0.05681300000014744
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.06595999999990454,
+              "build": 5.489301999999952,
+              "query": 0.05929699999978766,
+              "buildAndQuery": 5.54859899999974
+            }
+          ]
+        },
+        {
+          "index": "series",
+          "workload": "repeated",
+          "rows": 200000,
+          "queries": 70,
+          "seed": 73178,
+          "inputSha256": "bcca08c6d61a89545dcd11f852c82d8b2193d064ae2d2603cb44a68757ee8786",
+          "resultSha256": "99aace8e31c1ce28ec8b1ab7b7d3fe89d7f250572faca5a3ede51c28ed0ccc8d",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 285.0347900000006,
+              "median": 298.7041070000005,
+              "p90": 450.3244219999997,
+              "max": 450.3244219999997,
+              "mad": 13.669316999999864
+            },
+            "build": {
+              "min": 13.696992999999566,
+              "median": 16.574521999999888,
+              "p90": 25.364824000000226,
+              "max": 25.364824000000226,
+              "mad": 2.8775290000003224
+            },
+            "query": {
+              "min": 34.17668699999922,
+              "median": 46.204665000000205,
+              "p90": 68.05873100000008,
+              "max": 68.05873100000008,
+              "mad": 12.027978000000985
+            },
+            "buildAndQuery": {
+              "min": 51.198645999999826,
+              "median": 59.90165799999977,
+              "p90": 85.47280000000046,
+              "max": 85.47280000000046,
+              "mad": 8.703011999999944
+            }
+          },
+          "speedupIncludingBuild": 4.986574945888837,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 291.24613300000055,
+              "build": 20.10014300000057,
+              "query": 65.37265699999989,
+              "buildAndQuery": 85.47280000000046
+            },
+            {
+              "scanFirst": false,
+              "build": 14.760346000000027,
+              "query": 36.4382999999998,
+              "buildAndQuery": 51.198645999999826,
+              "scan": 285.0347900000006
+            },
+            {
+              "scanFirst": true,
+              "scan": 298.7041070000005,
+              "build": 16.574521999999888,
+              "query": 68.05873100000008,
+              "buildAndQuery": 84.63325299999997
+            },
+            {
+              "scanFirst": false,
+              "build": 13.696992999999566,
+              "query": 46.204665000000205,
+              "buildAndQuery": 59.90165799999977,
+              "scan": 450.3244219999997
+            },
+            {
+              "scanFirst": true,
+              "scan": 320.55833800000073,
+              "build": 25.364824000000226,
+              "query": 34.17668699999922,
+              "buildAndQuery": 59.541510999999446
+            }
+          ]
+        },
+        {
+          "index": "point",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73179,
+          "inputSha256": "d0d960c602331fc9e1df53e6f2e7819f06c684aa4d479a413f9b69189a5a9b3c",
+          "resultSha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.01239499999974214,
+              "median": 0.0820690000000468,
+              "p90": 0.13763699999981327,
+              "max": 0.13763699999981327,
+              "mad": 0.05556799999976647
+            },
+            "build": {
+              "min": 0.4393639999998413,
+              "median": 0.4971530000002531,
+              "p90": 0.5251879999996163,
+              "max": 0.5251879999996163,
+              "mad": 0.028034999999363208
+            },
+            "query": {
+              "min": 0.019567999999708263,
+              "median": 0.02126700000007986,
+              "p90": 0.02315199999975448,
+              "max": 0.02315199999975448,
+              "mad": 0.0009229999996023253
+            },
+            "buildAndQuery": {
+              "min": 0.4589319999995496,
+              "median": 0.5193429999999353,
+              "p90": 0.5464549999996962,
+              "max": 0.5464549999996962,
+              "mad": 0.027111999999760883
+            }
+          },
+          "speedupIncludingBuild": 0.1580246580777194,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.0820690000000468,
+              "build": 0.4394659999998112,
+              "query": 0.02315199999975448,
+              "buildAndQuery": 0.46261799999956565
+            },
+            {
+              "scanFirst": false,
+              "build": 0.5251879999996163,
+              "query": 0.02126700000007986,
+              "buildAndQuery": 0.5464549999996962,
+              "scan": 0.13763699999981327
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.10724599999957718,
+              "build": 0.4971530000002531,
+              "query": 0.022189999999682186,
+              "buildAndQuery": 0.5193429999999353
+            },
+            {
+              "scanFirst": false,
+              "build": 0.4393639999998413,
+              "query": 0.019567999999708263,
+              "buildAndQuery": 0.4589319999995496,
+              "scan": 0.019716999999218388
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.01239499999974214,
+              "build": 0.5045360000003711,
+              "query": 0.02036199999929522,
+              "buildAndQuery": 0.5248979999996664
+            }
+          ]
+        },
+        {
+          "index": "point",
+          "workload": "repeated",
+          "rows": 50000,
+          "queries": 512,
+          "seed": 73180,
+          "inputSha256": "d5e1380dd4dc6766446143c2ec124f9a2f4b8b4f4e2a7e0b9e503248dc84d9b2",
+          "resultSha256": "79ee866b86c662ea439b365bf249ed337a19f809f6d278246da27785039243eb",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 430.70975999999973,
+              "median": 458.97579499999847,
+              "p90": 576.831381,
+              "max": 576.831381,
+              "mad": 21.161926000002495
+            },
+            "build": {
+              "min": 26.538877000000866,
+              "median": 31.564776000001075,
+              "p90": 46.82444100000066,
+              "max": 46.82444100000066,
+              "mad": 4.82732500000202
+            },
+            "query": {
+              "min": 3.2449850000011793,
+              "median": 7.429200000000492,
+              "p90": 10.66377199999988,
+              "max": 10.66377199999988,
+              "mad": 0.2094249999991007
+            },
+            "buildAndQuery": {
+              "min": 34.16665099999955,
+              "median": 36.64785200000006,
+              "p90": 57.48821300000054,
+              "max": 57.48821300000054,
+              "mad": 2.4703499999995984
+            }
+          },
+          "speedupIncludingBuild": 12.523948061130506,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 576.831381,
+              "build": 26.737450999999055,
+              "query": 7.429200000000492,
+              "buildAndQuery": 34.16665099999955
+            },
+            {
+              "scanFirst": false,
+              "build": 46.82444100000066,
+              "query": 10.66377199999988,
+              "buildAndQuery": 57.48821300000054,
+              "scan": 458.97579499999847
+            },
+            {
+              "scanFirst": true,
+              "scan": 430.70975999999973,
+              "build": 31.564776000001075,
+              "query": 7.412811000000147,
+              "buildAndQuery": 38.97758700000122
+            },
+            {
+              "scanFirst": false,
+              "build": 26.538877000000866,
+              "query": 7.6386249999995925,
+              "buildAndQuery": 34.17750200000046,
+              "scan": 457.09199400000034
+            },
+            {
+              "scanFirst": true,
+              "scan": 480.13772100000097,
+              "build": 33.40286699999888,
+              "query": 3.2449850000011793,
+              "buildAndQuery": 36.64785200000006
+            }
+          ]
+        },
+        {
+          "index": "asof",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73181,
+          "inputSha256": "b75be953c9b9ecfaea10d8267f46ae508dfd9ece8e53d3bb25686a1b373f70d8",
+          "resultSha256": "06d033ece6645de592db973644cf7357255f24536ff7b03c3b2ace10736f7636",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.01311100000020815,
+              "median": 0.08287000000018452,
+              "p90": 5.1684280000008584,
+              "max": 5.1684280000008584,
+              "mad": 0.06975899999997637
+            },
+            "build": {
+              "min": 2.512528999999631,
+              "median": 6.193871999999828,
+              "p90": 23.37698300000011,
+              "max": 23.37698300000011,
+              "mad": 3.681343000000197
+            },
+            "query": {
+              "min": 0.027232000000367407,
+              "median": 0.03452300000026298,
+              "p90": 0.06267900000057125,
+              "max": 0.06267900000057125,
+              "mad": 0.005661999999574618
+            },
+            "buildAndQuery": {
+              "min": 2.5397609999999986,
+              "median": 6.2565510000004,
+              "p90": 23.411506000000372,
+              "max": 23.411506000000372,
+              "mad": 3.716790000000401
+            }
+          },
+          "speedupIncludingBuild": 0.013245316788783344,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.08287000000018452,
+              "build": 12.322471000001315,
+              "query": 0.03752799999892886,
+              "buildAndQuery": 12.359999000000244
+            },
+            {
+              "scanFirst": false,
+              "build": 23.37698300000011,
+              "query": 0.03452300000026298,
+              "buildAndQuery": 23.411506000000372,
+              "scan": 0.9019889999999577
+            },
+            {
+              "scanFirst": true,
+              "scan": 5.1684280000008584,
+              "build": 2.512528999999631,
+              "query": 0.027232000000367407,
+              "buildAndQuery": 2.5397609999999986
+            },
+            {
+              "scanFirst": false,
+              "build": 3.2407299999995303,
+              "query": 0.028861000000688364,
+              "buildAndQuery": 3.2695910000002186,
+              "scan": 0.016792000000350527
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.01311100000020815,
+              "build": 6.193871999999828,
+              "query": 0.06267900000057125,
+              "buildAndQuery": 6.2565510000004
+            }
+          ]
+        },
+        {
+          "index": "asof",
+          "workload": "repeated",
+          "rows": 50000,
+          "queries": 512,
+          "seed": 73182,
+          "inputSha256": "482ff73e482eda07b2e7514152bbc569e7bc037a91a3202f30aa961d73a05810",
+          "resultSha256": "84c9b21b3e380d3ff6e1a710ba06043aa07e9c9e883ec472800610cc87821365",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 427.815122,
+              "median": 499.1714890000003,
+              "p90": 656.5416590000004,
+              "max": 656.5416590000004,
+              "mad": 71.35636700000032
+            },
+            "build": {
+              "min": 140.12024399999973,
+              "median": 179.6237999999994,
+              "p90": 297.1334109999989,
+              "max": 297.1334109999989,
+              "mad": 21.336450999999215
+            },
+            "query": {
+              "min": 1.1734529999994265,
+              "median": 1.3167229999999108,
+              "p90": 13.550677000001087,
+              "max": 13.550677000001087,
+              "mad": 0.1432700000004843
+            },
+            "buildAndQuery": {
+              "min": 141.43696699999964,
+              "median": 188.36747300000025,
+              "p90": 298.3068639999983,
+              "max": 298.3068639999983,
+              "mad": 28.55561099999977
+            }
+          },
+          "speedupIncludingBuild": 2.6499877131122296,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 634.5259920000008,
+              "build": 179.6237999999994,
+              "query": 13.550677000001087,
+              "buildAndQuery": 193.17447700000048
+            },
+            {
+              "scanFirst": false,
+              "build": 140.12024399999973,
+              "query": 1.3167229999999108,
+              "buildAndQuery": 141.43696699999964,
+              "scan": 656.5416590000004
+            },
+            {
+              "scanFirst": true,
+              "scan": 499.1714890000003,
+              "build": 158.28734900000018,
+              "query": 1.5245130000002973,
+              "buildAndQuery": 159.81186200000047
+            },
+            {
+              "scanFirst": false,
+              "build": 187.1265199999998,
+              "query": 1.2409530000004452,
+              "buildAndQuery": 188.36747300000025,
+              "scan": 468.0087370000001
+            },
+            {
+              "scanFirst": true,
+              "scan": 427.815122,
+              "build": 297.1334109999989,
+              "query": 1.1734529999994265,
+              "buildAndQuery": 298.3068639999983
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "format": "darby-measure/1",
+      "node": "v24.24.0",
+      "platform": "linux",
+      "architecture": "x64",
+      "quick": false,
+      "warmups": 1,
+      "measuredRuns": 5,
+      "cases": [
+        {
+          "index": "time",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73173,
+          "inputSha256": "d5ed8c02d1ec12c72d3d067b5b8cb7d99251621ce5d61eca70b4c2ed34c9300e",
+          "resultSha256": "0d9662163bebee71b60d9833aed9040d96d57dd003e57dc9e2e4a3ebf7912ba5",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.016059999999981756,
+              "median": 0.09760600000001318,
+              "p90": 0.8341739999999902,
+              "max": 0.8341739999999902,
+              "mad": 0.08154600000003143
+            },
+            "build": {
+              "min": 0.29126999999999725,
+              "median": 1.3054429999999968,
+              "p90": 2.972566999999998,
+              "max": 2.972566999999998,
+              "mad": 1.0141729999999995
+            },
+            "query": {
+              "min": 0.012084000000015749,
+              "median": 0.021299999999996544,
+              "p90": 0.1262100000000146,
+              "max": 0.1262100000000146,
+              "mad": 0.0053920000000005075
+            },
+            "buildAndQuery": {
+              "min": 0.303354000000013,
+              "median": 1.3267429999999933,
+              "p90": 2.9944200000000194,
+              "max": 2.9944200000000194,
+              "mad": 1.0233889999999803
+            }
+          },
+          "speedupIncludingBuild": 0.07356812886897739,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.09760600000001318,
+              "build": 2.972566999999998,
+              "query": 0.02185300000002144,
+              "buildAndQuery": 2.9944200000000194
+            },
+            {
+              "scanFirst": false,
+              "build": 2.675813000000005,
+              "query": 0.015907999999996036,
+              "buildAndQuery": 2.691721000000001,
+              "scan": 0.1884499999999889
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.8341739999999902,
+              "build": 1.3054429999999968,
+              "query": 0.021299999999996544,
+              "buildAndQuery": 1.3267429999999933
+            },
+            {
+              "scanFirst": false,
+              "build": 0.6672379999999976,
+              "query": 0.1262100000000146,
+              "buildAndQuery": 0.7934480000000121,
+              "scan": 0.027333999999996195
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.016059999999981756,
+              "build": 0.29126999999999725,
+              "query": 0.012084000000015749,
+              "buildAndQuery": 0.303354000000013
+            }
+          ]
+        },
+        {
+          "index": "time",
+          "workload": "repeated",
+          "rows": 50000,
+          "queries": 512,
+          "seed": 73174,
+          "inputSha256": "e5997608ddd5345b2d10cbf21cc05b8f755c9ff1590e51a3eb772ba48644a384",
+          "resultSha256": "0385ad682dad3d4ffb3f5e5716415c61c78f28110acbeed602cbe154fc5042b5",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 212.5949660000001,
+              "median": 215.75986699999999,
+              "p90": 369.532418,
+              "max": 369.532418,
+              "mad": 3.1649009999998725
+            },
+            "build": {
+              "min": 2.389108999999962,
+              "median": 3.469895999999835,
+              "p90": 7.091043000000013,
+              "max": 7.091043000000013,
+              "mad": 0.7288719999999103
+            },
+            "query": {
+              "min": 0.10448100000007798,
+              "median": 0.11887699999999768,
+              "p90": 0.36635100000000875,
+              "max": 0.36635100000000875,
+              "mad": 0.014395999999919695
+            },
+            "buildAndQuery": {
+              "min": 2.49359000000004,
+              "median": 3.684037999999873,
+              "p90": 7.209920000000011,
+              "max": 7.209920000000011,
+              "mad": 0.8282759999999598
+            }
+          },
+          "speedupIncludingBuild": 58.56613503986859,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 369.532418,
+              "build": 4.110157999999956,
+              "query": 0.36635100000000875,
+              "buildAndQuery": 4.4765089999999645
+            },
+            {
+              "scanFirst": false,
+              "build": 7.091043000000013,
+              "query": 0.11887699999999768,
+              "buildAndQuery": 7.209920000000011,
+              "scan": 213.20968099999993
+            },
+            {
+              "scanFirst": true,
+              "scan": 254.79364099999998,
+              "build": 3.469895999999835,
+              "query": 0.21414200000003802,
+              "buildAndQuery": 3.684037999999873
+            },
+            {
+              "scanFirst": false,
+              "build": 2.741023999999925,
+              "query": 0.11473799999998846,
+              "buildAndQuery": 2.8557619999999133,
+              "scan": 215.75986699999999
+            },
+            {
+              "scanFirst": true,
+              "scan": 212.5949660000001,
+              "build": 2.389108999999962,
+              "query": 0.10448100000007798,
+              "buildAndQuery": 2.49359000000004
+            }
+          ]
+        },
+        {
+          "index": "facet",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73175,
+          "inputSha256": "62b0611a66b2696778bf53167725865b36f3064891512c8129e5b60404870477",
+          "resultSha256": "66e7ff50b3d423ac1608a1c537613e5b87b1f516283b7bb49c91cd6af1bb412f",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.005432000000155313,
+              "median": 0.06362300000000687,
+              "p90": 1.0527119999999286,
+              "max": 1.0527119999999286,
+              "mad": 0.058190999999851556
+            },
+            "build": {
+              "min": 0.173902999999882,
+              "median": 1.2313299999998435,
+              "p90": 1.9182100000000446,
+              "max": 1.9182100000000446,
+              "mad": 0.6868800000002011
+            },
+            "query": {
+              "min": 0.020518999999922016,
+              "median": 0.22905800000012277,
+              "p90": 0.6456510000000435,
+              "max": 0.6456510000000435,
+              "mad": 0.15598300000010568
+            },
+            "buildAndQuery": {
+              "min": 0.19442199999980403,
+              "median": 1.4603879999999663,
+              "p90": 2.1928190000000995,
+              "max": 2.1928190000000995,
+              "mad": 0.7324310000001333
+            }
+          },
+          "speedupIncludingBuild": 0.043565819494550996,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.06362300000000687,
+              "build": 1.9182100000000446,
+              "query": 0.27460900000005495,
+              "buildAndQuery": 2.1928190000000995
+            },
+            {
+              "scanFirst": false,
+              "build": 1.2313299999998435,
+              "query": 0.22905800000012277,
+              "buildAndQuery": 1.4603879999999663,
+              "scan": 0.8808120000001054
+            },
+            {
+              "scanFirst": true,
+              "scan": 1.0527119999999286,
+              "build": 1.510095999999976,
+              "query": 0.6456510000000435,
+              "buildAndQuery": 2.1557470000000194
+            },
+            {
+              "scanFirst": false,
+              "build": 0.2254049999999097,
+              "query": 0.0730750000000171,
+              "buildAndQuery": 0.2984799999999268,
+              "scan": 0.00902300000007017
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.005432000000155313,
+              "build": 0.173902999999882,
+              "query": 0.020518999999922016,
+              "buildAndQuery": 0.19442199999980403
+            }
+          ]
+        },
+        {
+          "index": "facet",
+          "workload": "repeated",
+          "rows": 50000,
+          "queries": 512,
+          "seed": 73176,
+          "inputSha256": "0dbbfc3c712f5f0fa49aee55857aa4530f694032909ccf810ce744bdb5fe415c",
+          "resultSha256": "fc48131cbb6322c6206bd7e01f3de3a43625115b7b9148f54ec7534a81e4cd5a",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 127.34703199999967,
+              "median": 181.68644099999983,
+              "p90": 218.39716099999987,
+              "max": 218.39716099999987,
+              "mad": 36.71072000000004
+            },
+            "build": {
+              "min": 3.890991000000213,
+              "median": 4.382966000000124,
+              "p90": 4.710357999999815,
+              "max": 4.710357999999815,
+              "mad": 0.3273919999996906
+            },
+            "query": {
+              "min": 18.77011900000025,
+              "median": 21.81992900000023,
+              "p90": 36.96859799999993,
+              "max": 36.96859799999993,
+              "mad": 0.5890709999998762
+            },
+            "buildAndQuery": {
+              "min": 23.480477000000064,
+              "median": 25.883998000000247,
+              "p90": 41.35156400000005,
+              "max": 41.35156400000005,
+              "mad": 0.32267899999988003
+            }
+          },
+          "speedupIncludingBuild": 7.019257264662055,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 196.17865299999994,
+              "build": 3.890991000000213,
+              "query": 22.315685999999914,
+              "buildAndQuery": 26.206677000000127
+            },
+            {
+              "scanFirst": false,
+              "build": 4.382966000000124,
+              "query": 36.96859799999993,
+              "buildAndQuery": 41.35156400000005,
+              "scan": 218.39716099999987
+            },
+            {
+              "scanFirst": true,
+              "scan": 181.68644099999983,
+              "build": 4.653139999999894,
+              "query": 21.230858000000353,
+              "buildAndQuery": 25.883998000000247
+            },
+            {
+              "scanFirst": false,
+              "build": 3.9968619999999646,
+              "query": 21.81992900000023,
+              "buildAndQuery": 25.816791000000194,
+              "scan": 137.86533400000008
+            },
+            {
+              "scanFirst": true,
+              "scan": 127.34703199999967,
+              "build": 4.710357999999815,
+              "query": 18.77011900000025,
+              "buildAndQuery": 23.480477000000064
+            }
+          ]
+        },
+        {
+          "index": "series",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73177,
+          "inputSha256": "906208f495884f49fd87b59851556396ee0f6ace2d740636e08637a5b40fbe12",
+          "resultSha256": "548b4c16ec9946696ee3257251529b9838741e21834724820e9696b0439b8a13",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.05050900000014735,
+              "median": 0.05789799999956813,
+              "p90": 0.3526539999998022,
+              "max": 0.3526539999998022,
+              "mad": 0.0073889999994207756
+            },
+            "build": {
+              "min": 0.09433399999988978,
+              "median": 0.3754039999998895,
+              "p90": 0.4940249999999651,
+              "max": 0.4940249999999651,
+              "mad": 0.10969599999998536
+            },
+            "query": {
+              "min": 0.05013699999972232,
+              "median": 0.16580000000021755,
+              "p90": 1.4781290000000809,
+              "max": 1.4781290000000809,
+              "mad": 0.11566300000049523
+            },
+            "buildAndQuery": {
+              "min": 0.1444709999996121,
+              "median": 0.6053219999998873,
+              "p90": 1.9632289999999557,
+              "max": 1.9632289999999557,
+              "mad": 0.2552130000003672
+            }
+          },
+          "speedupIncludingBuild": 0.09564826654173961,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.3526539999998022,
+              "build": 0.48509999999987485,
+              "query": 1.4781290000000809,
+              "buildAndQuery": 1.9632289999999557
+            },
+            {
+              "scanFirst": false,
+              "build": 0.3754039999998895,
+              "query": 0.16580000000021755,
+              "buildAndQuery": 0.541204000000107,
+              "scan": 0.10894899999993868
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.05050900000014735,
+              "build": 0.3314290000002984,
+              "query": 0.5291059999999561,
+              "buildAndQuery": 0.8605350000002545
+            },
+            {
+              "scanFirst": false,
+              "build": 0.4940249999999651,
+              "query": 0.11129699999992226,
+              "buildAndQuery": 0.6053219999998873,
+              "scan": 0.05408100000022387
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.05789799999956813,
+              "build": 0.09433399999988978,
+              "query": 0.05013699999972232,
+              "buildAndQuery": 0.1444709999996121
+            }
+          ]
+        },
+        {
+          "index": "series",
+          "workload": "repeated",
+          "rows": 200000,
+          "queries": 70,
+          "seed": 73178,
+          "inputSha256": "bcca08c6d61a89545dcd11f852c82d8b2193d064ae2d2603cb44a68757ee8786",
+          "resultSha256": "99aace8e31c1ce28ec8b1ab7b7d3fe89d7f250572faca5a3ede51c28ed0ccc8d",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 155.97848299999987,
+              "median": 208.28836900000033,
+              "p90": 248.94712299999992,
+              "max": 248.94712299999992,
+              "mad": 40.65875399999959
+            },
+            "build": {
+              "min": 7.048948999999993,
+              "median": 7.849057000000357,
+              "p90": 9.991931000000022,
+              "max": 9.991931000000022,
+              "mad": 0.800108000000364
+            },
+            "query": {
+              "min": 25.364886000000297,
+              "median": 29.856934999999794,
+              "p90": 47.80738500000007,
+              "max": 47.80738500000007,
+              "mad": 3.192598000000089
+            },
+            "buildAndQuery": {
+              "min": 32.45632399999977,
+              "median": 39.58516200000031,
+              "p90": 55.656442000000425,
+              "max": 55.656442000000425,
+              "mad": 5.871876000000611
+            }
+          },
+          "speedupIncludingBuild": 5.261778870577786,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 156.9417269999999,
+              "build": 9.991931000000022,
+              "query": 29.99983599999996,
+              "buildAndQuery": 39.99176699999998
+            },
+            {
+              "scanFirst": false,
+              "build": 7.048948999999993,
+              "query": 26.664336999999705,
+              "buildAndQuery": 33.7132859999997,
+              "scan": 226.4638570000002
+            },
+            {
+              "scanFirst": true,
+              "scan": 208.28836900000033,
+              "build": 7.849057000000357,
+              "query": 47.80738500000007,
+              "buildAndQuery": 55.656442000000425
+            },
+            {
+              "scanFirst": false,
+              "build": 9.728227000000516,
+              "query": 29.856934999999794,
+              "buildAndQuery": 39.58516200000031,
+              "scan": 155.97848299999987
+            },
+            {
+              "scanFirst": true,
+              "scan": 248.94712299999992,
+              "build": 7.091437999999471,
+              "query": 25.364886000000297,
+              "buildAndQuery": 32.45632399999977
+            }
+          ]
+        },
+        {
+          "index": "point",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73179,
+          "inputSha256": "d0d960c602331fc9e1df53e6f2e7819f06c684aa4d479a413f9b69189a5a9b3c",
+          "resultSha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.010812999999870954,
+              "median": 0.08072199999969598,
+              "p90": 1.5433290000000852,
+              "max": 1.5433290000000852,
+              "mad": 0.06990899999982503
+            },
+            "build": {
+              "min": 0.4262929999995322,
+              "median": 0.7600560000000769,
+              "p90": 4.150502999999844,
+              "max": 4.150502999999844,
+              "mad": 0.26874599999973725
+            },
+            "query": {
+              "min": 0.019984000000476954,
+              "median": 0.022176000000399654,
+              "p90": 0.08638199999950302,
+              "max": 0.08638199999950302,
+              "mad": 0.0021919999999227002
+            },
+            "buildAndQuery": {
+              "min": 0.44796899999983,
+              "median": 0.8464379999995799,
+              "p90": 4.177569999999832,
+              "max": 4.177569999999832,
+              "mad": 0.20454000000063388
+            }
+          },
+          "speedupIncludingBuild": 0.09536670140014512,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.08072199999969598,
+              "build": 0.7600560000000769,
+              "query": 0.08638199999950302,
+              "buildAndQuery": 0.8464379999995799
+            },
+            {
+              "scanFirst": false,
+              "build": 1.0288019999998141,
+              "query": 0.022176000000399654,
+              "buildAndQuery": 1.0509780000002138,
+              "scan": 0.3241200000002209
+            },
+            {
+              "scanFirst": true,
+              "scan": 1.5433290000000852,
+              "build": 0.4262929999995322,
+              "query": 0.02167600000029779,
+              "buildAndQuery": 0.44796899999983
+            },
+            {
+              "scanFirst": false,
+              "build": 0.6520649999993111,
+              "query": 0.019984000000476954,
+              "buildAndQuery": 0.6720489999997881,
+              "scan": 0.018065000000206055
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.010812999999870954,
+              "build": 4.150502999999844,
+              "query": 0.027066999999988184,
+              "buildAndQuery": 4.177569999999832
+            }
+          ]
+        },
+        {
+          "index": "point",
+          "workload": "repeated",
+          "rows": 50000,
+          "queries": 512,
+          "seed": 73180,
+          "inputSha256": "d5e1380dd4dc6766446143c2ec124f9a2f4b8b4f4e2a7e0b9e503248dc84d9b2",
+          "resultSha256": "79ee866b86c662ea439b365bf249ed337a19f809f6d278246da27785039243eb",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 220.79622899999958,
+              "median": 237.98036299999967,
+              "p90": 370.2409120000002,
+              "max": 370.2409120000002,
+              "mad": 9.688027000000147
+            },
+            "build": {
+              "min": 14.879867999999988,
+              "median": 16.303984999999557,
+              "p90": 30.771050000000287,
+              "max": 30.771050000000287,
+              "mad": 1.424116999999569
+            },
+            "query": {
+              "min": 3.136771999999837,
+              "median": 3.2751680000001215,
+              "p90": 4.599941000000399,
+              "max": 4.599941000000399,
+              "mad": 0.1383960000002844
+            },
+            "buildAndQuery": {
+              "min": 18.028207000000293,
+              "median": 20.903925999999956,
+              "p90": 34.04621800000041,
+              "max": 34.04621800000041,
+              "mad": 2.664690000000519
+            }
+          },
+          "speedupIncludingBuild": 11.384481699753442,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 370.2409120000002,
+              "build": 30.771050000000287,
+              "query": 3.2751680000001215,
+              "buildAndQuery": 34.04621800000041
+            },
+            {
+              "scanFirst": false,
+              "build": 17.817266000000018,
+              "query": 3.5810559999999896,
+              "buildAndQuery": 21.398322000000007,
+              "scan": 220.79622899999958
+            },
+            {
+              "scanFirst": true,
+              "scan": 247.66838999999982,
+              "build": 16.303984999999557,
+              "query": 4.599941000000399,
+              "buildAndQuery": 20.903925999999956
+            },
+            {
+              "scanFirst": false,
+              "build": 14.879867999999988,
+              "query": 3.1483390000003055,
+              "buildAndQuery": 18.028207000000293,
+              "scan": 233.1065980000003
+            },
+            {
+              "scanFirst": true,
+              "scan": 237.98036299999967,
+              "build": 15.1024639999996,
+              "query": 3.136771999999837,
+              "buildAndQuery": 18.239235999999437
+            }
+          ]
+        },
+        {
+          "index": "asof",
+          "workload": "single",
+          "rows": 2048,
+          "queries": 1,
+          "seed": 73181,
+          "inputSha256": "b75be953c9b9ecfaea10d8267f46ae508dfd9ece8e53d3bb25686a1b373f70d8",
+          "resultSha256": "06d033ece6645de592db973644cf7357255f24536ff7b03c3b2ace10736f7636",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 0.013520999999855121,
+              "median": 0.07173400000010588,
+              "p90": 0.5313370000003488,
+              "max": 0.5313370000003488,
+              "mad": 0.05821300000025076
+            },
+            "build": {
+              "min": 2.252921000000242,
+              "median": 2.3998460000002524,
+              "p90": 18.867389000000003,
+              "max": 18.867389000000003,
+              "mad": 0.1469250000000102
+            },
+            "query": {
+              "min": 0.02354899999954796,
+              "median": 0.030703999999786902,
+              "p90": 0.04155399999945075,
+              "max": 0.04155399999945075,
+              "mad": 0.004694999999628635
+            },
+            "buildAndQuery": {
+              "min": 2.294474999999693,
+              "median": 2.4258550000004107,
+              "p90": 18.89809299999979,
+              "max": 18.89809299999979,
+              "mad": 0.1313800000007177
+            }
+          },
+          "speedupIncludingBuild": 0.029570605003223085,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 0.07173400000010588,
+              "build": 5.150555999999597,
+              "query": 0.03263500000048225,
+              "buildAndQuery": 5.183191000000079
+            },
+            {
+              "scanFirst": false,
+              "build": 18.867389000000003,
+              "query": 0.030703999999786902,
+              "buildAndQuery": 18.89809299999979,
+              "scan": 0.26099299999987124
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.5313370000003488,
+              "build": 2.3998460000002524,
+              "query": 0.026009000000158267,
+              "buildAndQuery": 2.4258550000004107
+            },
+            {
+              "scanFirst": false,
+              "build": 2.3088989999996556,
+              "query": 0.02354899999954796,
+              "buildAndQuery": 2.3324479999992036,
+              "scan": 0.01611700000012206
+            },
+            {
+              "scanFirst": true,
+              "scan": 0.013520999999855121,
+              "build": 2.252921000000242,
+              "query": 0.04155399999945075,
+              "buildAndQuery": 2.294474999999693
+            }
+          ]
+        },
+        {
+          "index": "asof",
+          "workload": "repeated",
+          "rows": 50000,
+          "queries": 512,
+          "seed": 73182,
+          "inputSha256": "482ff73e482eda07b2e7514152bbc569e7bc037a91a3202f30aa961d73a05810",
+          "resultSha256": "84c9b21b3e380d3ff6e1a710ba06043aa07e9c9e883ec472800610cc87821365",
+          "equal": true,
+          "timingsMs": {
+            "scan": {
+              "min": 283.22717999999986,
+              "median": 306.4036049999995,
+              "p90": 423.5536009999996,
+              "max": 423.5536009999996,
+              "mad": 18.608446999998705
+            },
+            "build": {
+              "min": 78.40386100000069,
+              "median": 131.25777000000016,
+              "p90": 144.324654,
+              "max": 144.324654,
+              "mad": 9.543145999999979
+            },
+            "query": {
+              "min": 0.8041469999989204,
+              "median": 0.9988439999997354,
+              "p90": 2.389296999999715,
+              "max": 2.389296999999715,
+              "mad": 0.19469700000081502
+            },
+            "buildAndQuery": {
+              "min": 79.20800799999961,
+              "median": 132.2566139999999,
+              "p90": 145.75283300000046,
+              "max": 145.75283300000046,
+              "mad": 9.360303999999815
+            }
+          },
+          "speedupIncludingBuild": 2.3167355925201574,
+          "samples": [
+            {
+              "scanFirst": true,
+              "scan": 423.5536009999996,
+              "build": 121.71811800000069,
+              "query": 2.389296999999715,
+              "buildAndQuery": 124.1074150000004
+            },
+            {
+              "scanFirst": false,
+              "build": 131.25777000000016,
+              "query": 0.9988439999997354,
+              "buildAndQuery": 132.2566139999999,
+              "scan": 287.7951580000008
+            },
+            {
+              "scanFirst": true,
+              "scan": 283.22717999999986,
+              "build": 144.324654,
+              "query": 1.4281790000004548,
+              "buildAndQuery": 145.75283300000046
+            },
+            {
+              "scanFirst": false,
+              "build": 78.40386100000069,
+              "query": 0.8041469999989204,
+              "buildAndQuery": 79.20800799999961,
+              "scan": 306.4036049999995
+            },
+            {
+              "scanFirst": true,
+              "scan": 313.1412309999996,
+              "build": 140.80091600000014,
+              "query": 0.8160019999995711,
+              "buildAndQuery": 141.6169179999997
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
